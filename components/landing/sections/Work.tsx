@@ -67,7 +67,7 @@ function ProjectMedia({ src, accent, label }: { src: string; accent: string; lab
         preload="none"
         aria-label={`${label} demo preview`}
         title={`${label} demo preview`}
-        className="relative h-full w-full object-cover"
+        className="relative h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
       />
       {/* Preview affordance — fades out once the clip starts */}
       <div
@@ -111,7 +111,7 @@ const detailsHref = (p: Project) => `/project-details/${p.slug}`;
 
 function ProjectLinks({ project }: { project: Project }) {
   return (
-    <div className="relative z-10 flex flex-wrap items-center gap-x-5 gap-y-2 pt-1">
+    <div className="relative z-10 flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 sm:gap-x-5">
       <Link
         href={detailsHref(project)}
         aria-label={`Read the ${project.title} case study`}
@@ -184,8 +184,8 @@ export function Work() {
       />
 
       {/* Featured */}
-      <Reveal className="mt-14">
-        <article className="card-lit group relative grid grid-cols-1 gap-8 rounded-2xl border border-white/[0.08] bg-white/[0.015] p-4 transition-colors duration-500 hover:border-white/15 md:grid-cols-2 md:p-6 lg:gap-12">
+      <Reveal className="mt-14" blur={false} y={24}>
+        <article className="card-lit group relative grid grid-cols-1 gap-8 rounded-2xl border border-white/[0.08] bg-white/[0.015] p-4 transition-colors duration-300 hover:border-white/15 md:grid-cols-2 md:p-6 lg:gap-12">
           <ProjectMedia src={featured.short} accent={featured.accentColor} label={featured.title} />
           <div className="flex flex-col justify-center gap-5 md:py-4 md:pr-4">
             <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/35">
@@ -212,8 +212,9 @@ export function Work() {
       {/* Grid */}
       <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
         {rest.map((project, i) => (
-          <Reveal key={project.slug} delay={i * 0.06}>
-            <article className="card-lit group relative flex h-full flex-col gap-5 rounded-2xl border border-white/[0.08] bg-white/[0.015] p-4 transition-[transform,border-color] duration-500 ease-out hover:-translate-y-1 hover:border-white/15 md:p-5">
+          // Stagger by column, not index: cards in later rows enter on their own scroll.
+          <Reveal key={project.slug} delay={(i % 2) * 0.08} blur={false} y={24} className="h-full">
+            <article className="card-lit group relative flex h-full flex-col gap-5 rounded-2xl border border-white/[0.08] bg-white/[0.015] p-4 transition-[transform,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-white/15 md:p-5">
               <ProjectMedia src={project.short} accent={project.accentColor} label={project.title} />
               <div className="flex flex-1 flex-col gap-4 px-1">
                 <div className="flex flex-col gap-2">

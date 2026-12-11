@@ -1,16 +1,51 @@
 'use client';
 
-import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Calendar, MapPin } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { YEARS, experience } from '@/components/landing/data';
 import { parseTextWithBold } from '@/utils/parseTextWithBold';
 import { SectionHeading } from '@/components/landing/primitives/SectionHeading';
+import { EASE_OUT } from '@/components/landing/primitives/Reveal';
+
+/** Tracks an element's rendered height so the wrapper can animate between panels. */
+function useHeight<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [height, setHeight] = useState<number | 'auto'>('auto');
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([entry]) => setHeight(entry.borderBoxSize[0].blockSize));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return [ref, height] as const;
+}
 
 export function Experience() {
   const [activeId, setActiveId] = useState(experience[0].id);
   const active = experience.find((e) => e.id === activeId) ?? experience[0];
+  const reduce = useReducedMotion();
+  const [panelRef, panelHeight] = useHeight<HTMLDivElement>();
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  // WAI-ARIA tabs: arrows / Home / End move focus and selection together.
+  const onTabKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    const i = experience.findIndex((x) => x.id === activeId);
+    const last = experience.length - 1;
+    const next =
+      e.key === 'ArrowDown' || e.key === 'ArrowRight' ? (i === last ? 0 : i + 1)
+      : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? (i === 0 ? last : i - 1)
+      : e.key === 'Home' ? 0
+      : e.key === 'End' ? last
+      : null;
+    if (next === null) return;
+    e.preventDefault();
+    setActiveId(experience[next].id);
+    tabRefs.current[next]?.focus();
+    tabRefs.current[next]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  };
 
   return (
     <section id="experience" className="relative mx-auto max-w-6xl px-6 py-24 md:py-32">
@@ -25,25 +60,38 @@ export function Experience() {
         <div
           role="tablist"
           aria-label="Companies"
-          className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0"
+          onKeyDown={onTabKey}
+          className="-mx-6 flex snap-x scroll-px-6 gap-2 overflow-x-auto px-6 pb-2 [mask-image:linear-gradient(to_right,transparent,black_24px,black_calc(100%-40px),transparent)] [scrollbar-width:none] lg:mx-0 lg:snap-none lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0 lg:[mask-image:none] [&::-webkit-scrollbar]:hidden"
         >
-          {experience.map((e) => {
+          {experience.map((e, idx) => {
             const selected = e.id === activeId;
             return (
               <button
                 key={e.id}
+                ref={(el) => {
+                  tabRefs.current[idx] = el;
+                }}
+                id={`exp-tab-${e.id}`}
                 role="tab"
                 aria-selected={selected}
+                aria-controls="exp-panel"
+                tabIndex={selected ? 0 : -1}
                 onClick={() => setActiveId(e.id)}
                 className={cn(
-                  'group flex shrink-0 items-center gap-3 rounded-xl border px-4 py-3.5 text-left transition-all duration-300 lg:shrink',
-                  selected
-                    ? 'border-white/12 bg-white/[0.05]'
-                    : 'border-transparent text-white/45 hover:bg-white/[0.02] hover:text-white/70',
+                  'group relative isolate flex shrink-0 snap-start items-center gap-3 rounded-xl px-4 py-3.5 text-left outline-none transition-colors duration-200 focus-visible:ring-1 focus-visible:ring-white/40 lg:shrink',
+                  selected ? '' : 'text-white/45 hover:bg-white/[0.02] hover:text-white/70',
                 )}
               >
+                {selected && (
+                  <motion.span
+                    layoutId="exp-tab-active"
+                    aria-hidden
+                    className="absolute inset-0 -z-10 rounded-xl border border-white/12 bg-white/[0.05]"
+                    transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 36 }}
+                  />
+                )}
                 <span
-                  className={cn('h-2 w-2 shrink-0 rounded-full transition-opacity', selected ? 'opacity-100' : 'opacity-30')}
+                  className={cn('h-2 w-2 shrink-0 rounded-full transition-[opacity,transform] duration-300', selected ? 'scale-125' : '', selected ? 'opacity-100' : 'opacity-30')}
                   style={{ backgroundColor: e.color }}
                   aria-hidden
                 />
@@ -60,15 +108,24 @@ export function Experience() {
           })}
         </div>
 
-        {/* Panel */}
-        <AnimatePresence mode="wait">
+        {/* Panel: the card itself stays put and smoothly resizes; only its
+            content crossfades, so switching tabs never makes the page jump. */}
+        <motion.div
+          id="exp-panel"
+          role="tabpanel"
+          aria-labelledby={`exp-tab-${active.id}`}
+          animate={{ height: panelHeight }}
+          transition={reduce ? { duration: 0 } : { duration: 0.4, ease: EASE_OUT }}
+          className="card-lit relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.015]"
+        >
+          <div ref={panelRef}>
+          <AnimatePresence mode="popLayout" initial={false}>
           <motion.div
             key={active.id}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="card-lit rounded-2xl border border-white/[0.08] bg-white/[0.015] p-6 md:p-8"
+            initial={{ opacity: 0, y: reduce ? 0 : 10 }}
+            animate={{ opacity: 1, y: 0, transition: { duration: 0.35, delay: 0.08, ease: EASE_OUT } }}
+            exit={{ opacity: 0, transition: { duration: 0.15, ease: 'easeOut' } }}
+            className="p-6 md:p-8"
           >
             <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
               <h3 className="font-display text-xl font-semibold tracking-tight text-white md:text-2xl">
@@ -109,7 +166,9 @@ export function Experience() {
               })}
             </ul>
           </motion.div>
-        </AnimatePresence>
+          </AnimatePresence>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -7,7 +7,7 @@ import { YEARS, stats, capabilities, profile } from '@/components/landing/data';
 
 export function About() {
   return (
-    <section id="about" className="relative mx-auto max-w-6xl px-6 py-24 md:py-32">
+    <section id="about" className="relative mx-auto max-w-6xl overflow-x-clip px-6 py-24 md:py-32">
       <div className="grid grid-cols-1 gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
         {/* Narrative */}
         <div className="flex flex-col gap-6">
@@ -61,8 +61,8 @@ export function About() {
         </div>
 
         {/* Portrait */}
-        <Reveal delay={0.1} className="lg:self-start">
-          <figure className="group relative ml-auto w-full max-w-[360px]">
+        <Reveal delay={0.1} blur={false} y={24} className="lg:self-start">
+          <figure className="group relative mx-auto w-full max-w-[360px] lg:mr-0">
             {/* Ambient glow behind the frame */}
             <div
               aria-hidden
@@ -87,7 +87,7 @@ export function About() {
                 {profile.location}
               </span>
             </div>
-            <figcaption className="mt-4 text-right font-mono text-[11px] uppercase tracking-[0.18em] text-white/40">
+            <figcaption className="mt-4 text-center font-mono lg:text-right text-[11px] uppercase tracking-[0.18em] text-white/40">
               {profile.name}&nbsp;/&nbsp;{profile.role}
             </figcaption>
           </figure>
@@ -95,7 +95,7 @@ export function About() {
       </div>
 
       {/* Stats band */}
-      <Reveal delay={0.15}>
+      <Reveal delay={0.1} blur={false} y={20}>
         <div className="card-lit mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-4 md:mt-16">
           {stats.map((s) => (
             <div key={s.label} className="bg-black-100 p-6 md:p-8">

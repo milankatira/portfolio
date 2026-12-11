@@ -37,10 +37,10 @@ export function Blog({ posts }: BlogProps) {
       {hasPosts ? (
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
           {latest.map((post, i) => (
-            <Reveal key={post._id} delay={i * 0.06}>
+            <Reveal key={post._id} delay={i * 0.08} blur={false} y={20} className="h-full">
               <Link
                 href={`/blog/${toSlug(post.title)}`}
-                className="card-lit group flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.015] transition-[transform,border-color] duration-500 ease-out hover:-translate-y-1 hover:border-white/15"
+                className="card-lit group flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.015] transition-[transform,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-white/15"
               >
                 {post.thumbnail && (
                   <div className="aspect-[16/9] overflow-hidden">
@@ -49,7 +49,7 @@ export function Blog({ posts }: BlogProps) {
                       src={post.thumbnail}
                       alt={`Cover image for “${post.title}”`}
                       loading="lazy"
-                      className="h-full w-full object-cover opacity-80 transition-all duration-500 group-hover:scale-[1.03] group-hover:opacity-100"
+                      className="h-full w-full object-cover opacity-80 transition-[transform,opacity] duration-700 ease-out group-hover:scale-[1.03] group-hover:opacity-100 motion-reduce:transition-none"
                     />
                   </div>
                 )}

@@ -46,7 +46,7 @@ export function Hero() {
         </Reveal>
 
         <Reveal delay={0.46}>
-          <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row">
+          <div className="mt-9 flex w-full max-w-xs flex-col items-stretch gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
             <CtaButton href="#work" variant="primary">
               View selected work
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

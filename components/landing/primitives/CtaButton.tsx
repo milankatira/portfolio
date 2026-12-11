@@ -22,9 +22,9 @@ export function CtaButton({
 }: CtaButtonProps) {
   const base =
     'group relative inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium ' +
-    'transition-all duration-300 ease-out will-change-transform focus-visible:outline-none ' +
+    'transition-[transform,background-color,border-color,color,box-shadow] duration-200 ease-out focus-visible:outline-none ' +
     'focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:ring-offset-2 focus-visible:ring-offset-black-100 ' +
-    'active:scale-[0.98]';
+    'active:scale-[0.97] active:duration-100';
 
   const variants = {
     primary:
