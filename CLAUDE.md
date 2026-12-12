@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Quick Start
 
-**Prerequisites:** Node 22.x, yarn 1.22.22+, MongoDB instance
+**Prerequisites:** Node 22.x, yarn 1.22.22+, Go 1.25+ (needed by `yarn dev`/`yarn build` for the Go route handlers), MongoDB instance
 
 **Development:**
 ```bash
@@ -21,7 +21,7 @@ Set `NEXT_PUBLIC_MONGO_URL` in `.env.local` (e.g., `mongodb://localhost:27017/po
 
 ## Project Structure
 
-This is a **Next.js 16 + React 19 personal portfolio** with an integrated blog system.
+This is a **Next.js 16.5 + React 19 personal portfolio** with an integrated blog system. Its read-only API routes are Go route handlers (`route.go`, enabled by `experimental.goRoutes` in `next.config.ts`).
 
 ### Core Architecture
 
@@ -88,12 +88,13 @@ This is a **Next.js 16 + React 19 personal portfolio** with an integrated blog s
 
 ### API Design
 
-Blog endpoints follow REST conventions:
-- `GET /api/blog` — List all public blog posts
-- `GET /api/blog/[id]` — Get single post by ID
-- `POST /api/blog` — Create new post
-- `PUT /api/blog/[id]` — Update post
-- `DELETE /api/blog/[id]` — Delete post
+API routes are Next.js Go route handlers (`app/api/**/route.go`, `package route`, exported `GET(w http.ResponseWriter, r *http.Request)`). Shared logic (Mongo client, JSON shapes, sitemap) lives in `internal/blogapi`; the module is `go.mod` at the repo root.
+- `GET /api/blog` — All blog posts, newest first (`app/api/blog/route.go`)
+- `GET /api/blog/[id]` — Single post, `id` = post title, case-insensitive exact match (`app/api/blog/[id]/route.go`)
+- `GET /api/sitemap` — Gzipped sitemap (`app/api/sitemap/route.go`); project slugs are duplicated in `internal/blogapi/sitemap.go` and must match `data/projects.ts`
+- `POST /api/revalidate` — Stays TypeScript (`route.ts`) because it needs `revalidatePath`, which Go handlers can't call
+
+Go handlers always run dynamically (no ISR/`revalidate` config) and read env via `os.Getenv` (`.env*` files are loaded by Next).
 
 ### TypeScript Configuration
 
