@@ -1,10 +1,13 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 
 let instance: Lenis | null = null;
+// Set by back/forward so the browser's own scroll restoration is kept.
+let isHistoryNavigation = false;
 
 /** Pause/resume inertial scrolling, e.g. while a modal or mobile menu is open. */
 export function setScrollLocked(locked: boolean) {
@@ -26,6 +29,39 @@ function targetOffset(el: HTMLElement) {
  * for users who prefer reduced motion; native scrolling is used instead.
  */
 export function SmoothScroll() {
+  const pathname = usePathname();
+  const isFirstRender = useRef(true);
+
+  // New page (e.g. opening a blog post): start at the top. Lenis outlives
+  // client navigations, so without this its stale target/momentum from the
+  // previous page drags the new one back down. Back/forward keeps its position.
+  useEffect(() => {
+    // First load: leave reload/deep-link scroll restoration to the browser.
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    if (isHistoryNavigation) {
+      isHistoryNavigation = false;
+      return;
+    }
+    if (window.location.hash) return;
+    if (instance) {
+      instance.resize();
+      instance.scrollTo(0, { immediate: true, force: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      isHistoryNavigation = true;
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
