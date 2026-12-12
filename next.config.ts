@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     optimizeCss: true,
+    // app/api/**/route.go handlers (Go route handlers, experimental).
+    goRoutes: true,
   },
   images: {
     dangerouslyAllowSVG: true,
