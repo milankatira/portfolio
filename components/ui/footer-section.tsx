@@ -4,6 +4,8 @@ import React from 'react';
 import type { ComponentProps, ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { GithubIcon, LinkedinIcon, MailIcon, TwitterIcon } from 'lucide-react';
+import { profile } from '@/components/landing/data';
+import { BrandMark } from '@/components/BrandMark';
 
 interface FooterLink {
   title: string;
@@ -31,17 +33,17 @@ const footerLinks: FooterSection[] = [
     label: 'Resources',
     links: [
       { title: 'Writing', href: '/blog' },
-      { title: 'Resume', href: '/Milan_katira_resume.pdf', external: true },
+      { title: 'Resume', href: profile.resume, external: true },
       { title: 'Contact', href: '/#contact' },
     ],
   },
   {
     label: 'Connect',
     links: [
-      { title: 'GitHub', href: 'https://github.com/milankatira', icon: GithubIcon, external: true },
-      { title: 'LinkedIn', href: 'https://www.linkedin.com/in/milan-katira/', icon: LinkedinIcon, external: true },
-      { title: 'Twitter/X', href: 'https://twitter.com/milankatira26', icon: TwitterIcon, external: true },
-      { title: 'Email', href: 'mailto:milankatira26@gmail.com', icon: MailIcon },
+      { title: 'GitHub', href: profile.socials.github, icon: GithubIcon, external: true },
+      { title: 'LinkedIn', href: profile.socials.linkedin, icon: LinkedinIcon, external: true },
+      { title: 'Twitter/X', href: profile.socials.twitter, icon: TwitterIcon, external: true },
+      { title: 'Email', href: `mailto:${profile.email}`, icon: MailIcon },
     ],
   },
 ];
@@ -53,12 +55,7 @@ export function Footer() {
 
       <div className="grid w-full gap-10 lg:grid-cols-3 lg:gap-8">
         <AnimatedContainer className="space-y-4">
-          <a href="/#top" className="flex items-center gap-2.5 font-display text-sm font-semibold tracking-tight text-white">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[13px] font-bold text-black-100">
-              MK
-            </span>
-            Milan Katira
-          </a>
+          <BrandMark />
           <p className="max-w-xs text-sm leading-relaxed text-white/45">
             Full-stack engineer building products from interface to infrastructure.
           </p>
@@ -95,7 +92,7 @@ export function Footer() {
 
       {/* Bottom bar: copyright always sits last, below the link columns */}
       <div className="mt-12 flex w-full flex-col gap-3 border-t border-white/[0.06] pt-6 text-sm text-white/35 sm:flex-row sm:items-center sm:justify-between lg:mt-16">
-        <p>© {new Date().getFullYear()} Milan Katira. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} {profile.name}. All rights reserved.</p>
         <a
           href="/#top"
           className="w-fit rounded-sm outline-none transition-colors duration-200 hover:text-white focus-visible:ring-1 focus-visible:ring-white/40"

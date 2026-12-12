@@ -1,10 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-import { landingNav, profile } from '@/components/landing/data';
+import { landingNav } from '@/components/landing/data';
+import { BrandMark } from '@/components/BrandMark';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { setScrollLocked } from '@/components/SmoothScroll';
@@ -78,22 +78,7 @@ export function LandingNav() {
             : 'border-transparent bg-black-100/0 shadow-none',
         )}
       >
-        <Link
-          href="/#top"
-          className="group flex items-center gap-2.5 rounded-full pl-1 pr-3 font-display text-sm font-semibold tracking-tight text-white"
-        >
-          <span className="relative flex h-8 w-8 shrink-0 overflow-hidden rounded-full border border-white/15">
-            <Image
-              src={profile.photo}
-              alt={profile.name}
-              width={64}
-              height={64}
-              priority
-              className="h-full w-full object-cover"
-            />
-          </span>
-          <span className="hidden sm:inline">{profile.name}</span>
-        </Link>
+        <BrandMark priority className="pl-1 pr-3" />
 
         <div className="hidden items-center gap-1 md:flex">
           {landingNav.map((link) => {
