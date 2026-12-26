@@ -1,4 +1,4 @@
-import { cn } from '@/lib/utils';
+import { cx } from '@/lib/cx';
 import type { ReactNode } from 'react';
 
 interface PillProps {
@@ -12,7 +12,7 @@ interface PillProps {
 export function Pill({ children, className, dot = false }: PillProps) {
   return (
     <span
-      className={cn(
+      className={cx(
         'inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5',
         'font-mono text-[11px] uppercase tracking-[0.16em] text-white/70 backdrop-blur-sm',
         className,

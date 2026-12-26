@@ -1,5 +1,3 @@
-'use client';
-
 import { CtaButton } from '@/components/landing/primitives/CtaButton';
 import { BlogTopBar } from '@/components/blog/BlogTopBar';
 import { landingFontVars } from '@/components/landing/fonts';

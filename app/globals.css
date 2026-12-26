@@ -153,6 +153,28 @@ html {
   }
 }
 
+/* Page-change loading bar (ProgressBarWrapper) */
+.route-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 99999;
+  height: 4px;
+  background: #06b6d4;
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+.route-progress[data-state='loading'] {
+  opacity: 1;
+  transform: scaleX(0.9);
+  transition: transform 8s cubic-bezier(0.1, 0.7, 0.1, 1);
+}
+.route-progress[data-state='done'] {
+  transform: scaleX(1);
+  transition: transform 0.2s ease-out, opacity 0.2s ease-out 0.2s;
+}
+
 /* Hero scroll-cue dot travel */
 @keyframes scrollcue {
   0% {

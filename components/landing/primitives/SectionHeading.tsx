@@ -1,4 +1,4 @@
-import { cn } from '@/lib/utils';
+import { cx } from '@/lib/cx';
 import type { ReactNode } from 'react';
 import { Reveal } from './Reveal';
 
@@ -20,7 +20,7 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <div
-      className={cn(
+      className={cx(
         'flex flex-col gap-4',
         align === 'center' && 'items-center text-center',
         className,
@@ -36,7 +36,7 @@ export function SectionHeading({
       )}
       <Reveal delay={0.05}>
         <h2
-          className={cn(
+          className={cx(
             'font-display text-3xl font-semibold leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl',
             align === 'center' && 'mx-auto max-w-3xl',
           )}
@@ -47,7 +47,7 @@ export function SectionHeading({
       {description && (
         <Reveal delay={0.1}>
           <p
-            className={cn(
+            className={cx(
               'max-w-xl text-base leading-relaxed text-white/50 md:text-lg',
               align === 'center' && 'mx-auto',
             )}

@@ -1,4 +1,4 @@
-import { cn } from '@/lib/utils';
+import { cx } from '@/lib/cx';
 import type { ReactNode } from 'react';
 
 interface GradientTextProps {
@@ -15,7 +15,7 @@ interface GradientTextProps {
 export function GradientText({ children, className, animate = false }: GradientTextProps) {
   return (
     <span
-      className={cn(
+      className={cx(
         'bg-gradient-to-b from-white via-white to-white/45 bg-clip-text text-transparent',
         animate && 'bg-[length:100%_200%] animate-gradient-x',
         className,

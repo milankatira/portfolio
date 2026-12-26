@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { Calendar, MapPin } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { cx } from '@/lib/cx';
 import { YEARS, experience } from '@/components/landing/data';
 import { parseTextWithBold } from '@/utils/parseTextWithBold';
 import { SectionHeading } from '@/components/landing/primitives/SectionHeading';
@@ -77,7 +77,7 @@ export function Experience() {
                 aria-controls="exp-panel"
                 tabIndex={selected ? 0 : -1}
                 onClick={() => setActiveId(e.id)}
-                className={cn(
+                className={cx(
                   'group relative isolate flex shrink-0 snap-start items-center gap-3 rounded-xl px-4 py-3.5 text-left outline-none transition-colors duration-200 focus-visible:ring-1 focus-visible:ring-white/40 lg:shrink',
                   selected ? '' : 'text-white/45 hover:bg-white/[0.02] hover:text-white/70',
                 )}
@@ -91,12 +91,12 @@ export function Experience() {
                   />
                 )}
                 <span
-                  className={cn('h-2 w-2 shrink-0 rounded-full transition-[opacity,transform] duration-300', selected ? 'scale-125' : '', selected ? 'opacity-100' : 'opacity-30')}
+                  className={cx('h-2 w-2 shrink-0 rounded-full transition-[opacity,transform] duration-300', selected ? 'scale-125' : '', selected ? 'opacity-100' : 'opacity-30')}
                   style={{ backgroundColor: e.color }}
                   aria-hidden
                 />
                 <span className="flex flex-col">
-                  <span className={cn('text-sm font-medium tracking-tight', selected ? 'text-white' : '')}>
+                  <span className={cx('text-sm font-medium tracking-tight', selected ? 'text-white' : '')}>
                     {e.company}
                   </span>
                   <span className="font-mono text-[10px] uppercase tracking-wider text-white/35">
@@ -153,9 +153,9 @@ export function Experience() {
                 const nested = detail.startsWith('  - ');
                 const content = nested ? detail.slice(4) : detail;
                 return (
-                  <li key={i} className={cn('flex items-start gap-3', nested && 'ml-6')}>
+                  <li key={i} className={cx('flex items-start gap-3', nested && 'ml-6')}>
                     <span
-                      className={cn('mt-2 shrink-0 rounded-full bg-white/40', nested ? 'h-1 w-1' : 'h-1.5 w-1.5')}
+                      className={cx('mt-2 shrink-0 rounded-full bg-white/40', nested ? 'h-1 w-1' : 'h-1.5 w-1.5')}
                       aria-hidden
                     />
                     <p className="text-[15px] leading-relaxed text-white/60">

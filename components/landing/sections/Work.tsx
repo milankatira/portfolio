@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useReducedMotion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Github, Play } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { cx } from '@/lib/cx';
 import { Projects, type Project } from '@/data/projects';
 import { Reveal } from '@/components/landing/primitives/Reveal';
 import { SectionHeading } from '@/components/landing/primitives/SectionHeading';
@@ -75,7 +75,7 @@ function ProjectMedia({ src, poster, accent, label }: { src: string; poster: str
       />
       {/* Preview affordance — fades out once the clip starts */}
       <div
-        className={cn(
+        className={cx(
           'pointer-events-none absolute inset-0 z-10 flex items-center justify-center transition-opacity duration-500',
           playing ? 'opacity-0' : 'opacity-100',
         )}
@@ -151,7 +151,7 @@ function ProjectLinks({ project }: { project: Project }) {
 function ProjectTitle({ project, size }: { project: Project; size: 'lg' | 'md' }) {
   return (
     <h3
-      className={cn(
+      className={cx(
         'flex items-center gap-2.5 font-display font-semibold tracking-tight text-white',
         size === 'lg' ? 'text-2xl md:text-3xl' : 'text-xl',
       )}

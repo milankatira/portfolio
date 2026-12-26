@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { cn } from '@/lib/utils';
+import { cx } from '@/lib/cx';
 import { testimonials } from '@/components/landing/data';
 import { SectionHeading } from '@/components/landing/primitives/SectionHeading';
 
@@ -62,7 +62,7 @@ function MarqueeRow({
         <ul
           key={clone ? 'clone' : 'real'}
           aria-hidden={clone || undefined}
-          className={cn(
+          className={cx(
             'flex shrink-0 items-stretch [gap:var(--gap)] animate-marquee group-hover:[animation-play-state:paused]',
             reverse && '[animation-direction:reverse]',
           )}

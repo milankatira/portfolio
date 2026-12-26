@@ -1,7 +1,6 @@
 import './globals.css';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
-import { ThemeProvider } from '@/components/theme/theme-provider';
 import { MotionProvider } from '@/components/MotionProvider';
 import { ProgressBarWrapper } from '@/components/progress-bar-wrapper';
 import Script from 'next/script';
@@ -55,7 +54,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className="dark" style={{ colorScheme: 'dark' }} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className={`${inter.className} bg-black-100`}>
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-L77M2ZG6HP" strategy="lazyOnload" />
         <Script id="google-analytics" strategy="lazyOnload">
@@ -68,18 +67,11 @@ export default function RootLayout({
         </Script>
         <ProgressBarWrapper />
         <SmoothScroll />
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          forcedTheme="dark"
-          disableTransitionOnChange
-        >
-          <div className="relative min-h-screen flex flex-col">
-            <main className="flex-grow">
-              <MotionProvider>{children}</MotionProvider>
-            </main>
-          </div>
-        </ThemeProvider>
+        <div className="relative min-h-screen flex flex-col">
+          <main className="flex-grow">
+            <MotionProvider>{children}</MotionProvider>
+          </main>
+        </div>
         <Analytics />
       </body>
     </html>

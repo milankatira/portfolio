@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { cn } from '@/lib/utils';
+import { cx } from '@/lib/cx';
 
 interface RevealOnLoadProps {
   children: ReactNode;
@@ -18,7 +18,7 @@ interface RevealOnLoadProps {
 export function RevealOnLoad({ children, className, delay = 0, y = 14 }: RevealOnLoadProps) {
   return (
     <div
-      className={cn('reveal-on-load', className)}
+      className={cx('reveal-on-load', className)}
       style={{ '--reveal-delay': `${delay}s`, '--reveal-y': `${y}px` } as CSSProperties}
     >
       {children}

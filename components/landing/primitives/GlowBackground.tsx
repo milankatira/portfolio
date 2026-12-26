@@ -1,4 +1,4 @@
-import { cn } from '@/lib/utils';
+import { cx } from '@/lib/cx';
 
 interface GlowBackgroundProps {
   className?: string;
@@ -12,7 +12,7 @@ interface GlowBackgroundProps {
  */
 export function GlowBackground({ className, glow = 'top' }: GlowBackgroundProps) {
   return (
-    <div className={cn('pointer-events-none absolute inset-0 overflow-hidden', className)} aria-hidden>
+    <div className={cx('pointer-events-none absolute inset-0 overflow-hidden', className)} aria-hidden>
       {/* Fine grid, masked to fade toward the edges */}
       <div
         className="absolute inset-0 bg-grid-small-white/[0.025]"
