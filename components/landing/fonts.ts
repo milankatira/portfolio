@@ -13,7 +13,7 @@ export const serif = Instrument_Serif({
   subsets: ['latin'],
   display: 'swap',
   weight: '400',
-  style: ['normal', 'italic'],
+  style: 'italic', // only ever used in italic
   variable: '--font-serif',
 });
 
