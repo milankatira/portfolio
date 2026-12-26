@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { cn } from '@/lib/utils';
+import { cx } from '@/lib/cx';
 import { profile } from '@/components/landing/data';
 
 /**
@@ -19,7 +19,7 @@ export function BrandMark({
   return (
     <Link
       href={href}
-      className={cn(
+      className={cx(
         'group flex w-fit items-center gap-2.5 rounded-full font-display text-sm font-semibold tracking-tight text-white outline-none focus-visible:ring-1 focus-visible:ring-white/40',
         className,
       )}

@@ -56,7 +56,7 @@ export function Footer() {
       <div className="grid w-full gap-10 lg:grid-cols-3 lg:gap-8">
         <AnimatedContainer className="space-y-4">
           <BrandMark />
-          <p className="max-w-xs text-sm leading-relaxed text-white/45">
+          <p className="max-w-xs text-sm leading-relaxed text-white/50">
             Full-stack engineer building products from interface to infrastructure.
           </p>
         </AnimatedContainer>
@@ -65,7 +65,7 @@ export function Footer() {
           {footerLinks.map((section, index) => (
             <AnimatedContainer key={section.label} delay={0.1 + index * 0.1}>
               <div>
-                <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/40">
+                <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/50">
                   {section.label}
                 </h3>
                 <ul className="mt-4 space-y-2.5 text-sm text-white/60">
@@ -91,7 +91,7 @@ export function Footer() {
       </div>
 
       {/* Bottom bar: copyright always sits last, below the link columns */}
-      <div className="mt-12 flex w-full flex-col gap-3 border-t border-white/[0.06] pt-6 text-sm text-white/35 sm:flex-row sm:items-center sm:justify-between lg:mt-16">
+      <div className="mt-12 flex w-full flex-col gap-3 border-t border-white/[0.06] pt-6 text-sm text-white/50 sm:flex-row sm:items-center sm:justify-between lg:mt-16">
         <p>© {new Date().getFullYear()} {profile.name}. All rights reserved.</p>
         <a
           href="/#top"

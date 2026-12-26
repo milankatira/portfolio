@@ -137,7 +137,7 @@ export default async function BlogPostPage({ params }: Props) {
         <div className="relative mx-auto max-w-6xl px-5 pb-24 pt-32 sm:px-8 md:pt-40">
           {/* Header */}
           <header className="mx-auto max-w-3xl text-center">
-            <nav aria-label="Breadcrumb" className="mb-6 font-mono text-[11px] uppercase tracking-[0.18em] text-white/40">
+            <nav aria-label="Breadcrumb" className="mb-6 font-mono text-[11px] uppercase tracking-[0.18em] text-white/50">
               <ol className="flex items-center justify-center gap-2">
                 <li><Link href="/" className="transition-colors hover:text-white">Home</Link></li>
                 <li aria-hidden>/</li>

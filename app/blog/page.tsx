@@ -41,7 +41,7 @@ export default async function BlogListPage() {
         <GlowBackground />
         <div className="relative mx-auto max-w-6xl px-5 pb-24 pt-36 sm:px-8 md:pt-44">
           <header className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-white/45">
+            <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-white/50">
               <span className="h-px w-6 bg-white/25" aria-hidden />
               Writing
             </span>
@@ -54,7 +54,7 @@ export default async function BlogListPage() {
           {posts.length > 0 ? (
             <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {posts.map((post, i) => (
-                <PostCard key={post._id} post={post} priority={i < 3} />
+                <PostCard key={post._id} post={post} priority={i === 0} heading="h2" />
               ))}
             </div>
           ) : (

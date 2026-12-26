@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { cn } from '@/lib/utils';
+import { cx } from '@/lib/cx';
 import { landingNav } from '@/components/landing/data';
 import { BrandMark } from '@/components/BrandMark';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
@@ -70,7 +70,7 @@ export function LandingNav() {
     <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4">
       <nav
         aria-label="Primary"
-        className={cn(
+        className={cx(
           'relative z-50 flex w-full max-w-5xl items-center justify-between rounded-full border px-4 py-2.5 backdrop-blur-xl sm:px-5',
           'transition-[background-color,border-color,box-shadow,max-width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
           scrolled || open
@@ -88,7 +88,7 @@ export function LandingNav() {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? 'true' : undefined}
-                className={cn(
+                className={cx(
                   'relative rounded-full px-3.5 py-1.5 text-sm outline-none transition-colors duration-200 focus-visible:ring-1 focus-visible:ring-white/40',
                   isActive ? 'text-white' : 'text-white/55 hover:text-white',
                 )}
@@ -171,7 +171,7 @@ export function LandingNav() {
                     href={link.href}
                     onClick={() => setOpen(false)}
                     aria-current={active === sectionId(link.href) ? 'true' : undefined}
-                    className={cn(
+                    className={cx(
                       'flex items-center justify-between border-b border-white/5 py-4 font-display text-2xl transition-colors hover:text-white',
                       active === sectionId(link.href) ? 'text-white' : 'text-white/60',
                     )}

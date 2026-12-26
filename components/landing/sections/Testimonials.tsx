@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { cn } from '@/lib/utils';
+import { cx } from '@/lib/cx';
 import { testimonials } from '@/components/landing/data';
 import { SectionHeading } from '@/components/landing/primitives/SectionHeading';
 
@@ -31,7 +31,7 @@ function QuoteCard({ t, hidden = false }: { t: Testimonial; hidden?: boolean }) 
           >
             {t.name}
           </a>
-          <span className="text-xs text-white/40">{t.title}</span>
+          <span className="text-xs text-white/50">{t.title}</span>
         </span>
       </figcaption>
     </figure>
@@ -62,7 +62,7 @@ function MarqueeRow({
         <ul
           key={clone ? 'clone' : 'real'}
           aria-hidden={clone || undefined}
-          className={cn(
+          className={cx(
             'flex shrink-0 items-stretch [gap:var(--gap)] animate-marquee group-hover:[animation-play-state:paused]',
             reverse && '[animation-direction:reverse]',
           )}

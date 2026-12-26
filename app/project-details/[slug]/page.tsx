@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: ProjectDetailsPageProps): Pro
 
 function SectionLabel({ children }: { children: ReactNode }) {
   return (
-    <h2 className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-white/45">
+    <h2 className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-white/50">
       <span className="h-px w-6 bg-white/25" aria-hidden />
       {children}
     </h2>
@@ -110,7 +110,7 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
             </RevealOnLoad>
 
             <RevealOnLoad delay={0.05}>
-              <p className="mt-10 inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.18em] text-white/45">
+              <p className="mt-10 inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.18em] text-white/50">
                 <span className="h-2 w-2 rounded-full" style={{ backgroundColor: project.accentColor }} aria-hidden />
                 {project.category} · {project.status}
               </p>
@@ -140,7 +140,8 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
 
         {/* Cover */}
         <section className="mx-auto max-w-6xl px-6">
-          <RevealOnLoad>
+          {/* Slides without fading: the cover is the largest paint. */}
+          <RevealOnLoad className="[--reveal-opacity:1]">
             <div className="card-lit relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#07070d]">
               <Image
                 src={project.cover}
@@ -148,6 +149,7 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
                 width={1600}
                 height={1000}
                 priority
+                fetchPriority="high"
                 sizes="(min-width: 1152px) 1104px, 100vw"
                 className="h-auto w-full"
               />
@@ -186,7 +188,7 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
           <ul className="mt-8 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-2">
             {allFeatures.map((f, i) => (
               <li key={f} className="flex items-start gap-4 bg-black-100 p-5 md:p-6">
-                <span className="font-mono text-xs text-white/30">{String(i + 1).padStart(2, '0')}</span>
+                <span className="font-mono text-xs text-white/50">{String(i + 1).padStart(2, '0')}</span>
                 <span className="text-[15px] leading-relaxed text-white/70">{f}</span>
               </li>
             ))}
@@ -229,7 +231,7 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
               href={`/project-details/${p.slug}`}
               className={`card-lit group flex flex-col gap-2 rounded-2xl border border-white/[0.08] bg-white/[0.015] p-5 transition-colors hover:border-white/15 md:p-6 ${align}`}
             >
-              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-white/40">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-white/50">
                 {label === 'Previous' && <Icon className="h-3.5 w-3.5" />}
                 {label} project
                 {label === 'Next' && <Icon className="h-3.5 w-3.5" />}
