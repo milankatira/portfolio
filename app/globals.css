@@ -159,7 +159,7 @@ html {
   inset: 0 0 auto;
   z-index: 99999;
   height: 4px;
-  background: #06b6d4;
+  background: #fff;
   opacity: 0;
   transform: scaleX(0);
   transform-origin: left;
