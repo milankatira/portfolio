@@ -1,7 +1,5 @@
-'use client';
-
 import { ArrowRight } from 'lucide-react';
-import { Reveal } from '@/components/landing/primitives/Reveal';
+import { RevealOnLoad } from '@/components/landing/primitives/RevealOnLoad';
 import { Pill } from '@/components/landing/primitives/Pill';
 import { GradientText } from '@/components/landing/primitives/GradientText';
 import { CtaButton } from '@/components/landing/primitives/CtaButton';
@@ -17,35 +15,35 @@ export function Hero() {
       <GlowBackground glow="top" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center text-center">
-        <Reveal delay={0}>
+        <RevealOnLoad delay={0}>
           <Pill dot>{profile.availability}</Pill>
-        </Reveal>
+        </RevealOnLoad>
 
         <h1 className="mt-8 font-display text-[clamp(2.75rem,8.5vw,6.25rem)] font-semibold leading-[0.98] tracking-[-0.03em] text-white">
-          <Reveal delay={0.08} y={22}>
+          <RevealOnLoad delay={0.08} y={22}>
             <span className="block">I design & ship</span>
-          </Reveal>
-          <Reveal delay={0.16} y={22}>
+          </RevealOnLoad>
+          <RevealOnLoad delay={0.16} y={22}>
             <span className="block">
               <GradientText className="font-serif text-[1.06em] font-normal italic" animate>
                 full-stack products
               </GradientText>
             </span>
-          </Reveal>
-          <Reveal delay={0.24} y={22}>
+          </RevealOnLoad>
+          <RevealOnLoad delay={0.24} y={22}>
             <span className="block">that scale.</span>
-          </Reveal>
+          </RevealOnLoad>
         </h1>
 
-        <Reveal delay={0.36}>
+        <RevealOnLoad delay={0.36}>
           <p className="mt-7 max-w-xl text-pretty text-base leading-relaxed text-white/60 sm:text-lg">
             {YEARS}+ years turning ambiguous ideas into resilient web apps and media
             infrastructure — currently&nbsp;
             <span className="text-white/85">{profile.currentRole}</span>.
           </p>
-        </Reveal>
+        </RevealOnLoad>
 
-        <Reveal delay={0.46}>
+        <RevealOnLoad delay={0.46}>
           <div className="mt-9 flex w-full max-w-xs flex-col items-stretch gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
             <CtaButton href="#work" variant="primary">
               View selected work
@@ -55,7 +53,7 @@ export function Hero() {
               Get in touch
             </CtaButton>
           </div>
-        </Reveal>
+        </RevealOnLoad>
       </div>
 
       {/* Quiet scroll cue */}
