@@ -79,7 +79,7 @@ export function Experience() {
                 onClick={() => setActiveId(e.id)}
                 className={cx(
                   'group relative isolate flex shrink-0 snap-start items-center gap-3 rounded-xl px-4 py-3.5 text-left outline-none transition-colors duration-200 focus-visible:ring-1 focus-visible:ring-white/40 lg:shrink',
-                  selected ? '' : 'text-white/45 hover:bg-white/[0.02] hover:text-white/70',
+                  selected ? '' : 'text-white/50 hover:bg-white/[0.02] hover:text-white/70',
                 )}
               >
                 {selected && (
@@ -99,7 +99,7 @@ export function Experience() {
                   <span className={cx('text-sm font-medium tracking-tight', selected ? 'text-white' : '')}>
                     {e.company}
                   </span>
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-white/35">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-white/50">
                     {e.duration.split('–')[0].trim()}
                   </span>
                 </span>
@@ -131,13 +131,13 @@ export function Experience() {
               <h3 className="font-display text-xl font-semibold tracking-tight text-white md:text-2xl">
                 {active.title}
               </h3>
-              <span className="text-white/30">/</span>
+              <span className="text-white/50">/</span>
               <span className="font-display text-xl font-medium tracking-tight text-white/70 md:text-2xl">
                 {active.company}
               </span>
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-xs text-white/40">
+            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-xs text-white/50">
               <span className="inline-flex items-center gap-1.5">
                 <Calendar className="h-3.5 w-3.5" /> {active.duration}
               </span>

@@ -60,7 +60,7 @@ export function Hero() {
       <a
         href="#about"
         aria-label="Scroll to about"
-        className="group absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-white/30 transition-colors hover:text-white/60"
+        className="group absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-white/50 transition-colors hover:text-white/60"
       >
         <span className="font-mono text-[10px] uppercase tracking-[0.2em]">Scroll</span>
         <span className="h-8 w-px overflow-hidden bg-white/15">

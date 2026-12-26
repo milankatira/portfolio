@@ -38,7 +38,7 @@ function TocList({ items, active, onNavigate }: { items: TocItem[]; active?: str
               item.level === 3 ? 'pl-7' : 'pl-4',
               active === item.id
                 ? 'border-white text-white'
-                : 'border-transparent text-white/45 hover:border-white/30 hover:text-white/80',
+                : 'border-transparent text-white/50 hover:border-white/30 hover:text-white/80',
             )}
           >
             {item.text}
@@ -55,7 +55,7 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
   if (items.length < 2) return null;
   return (
     <nav aria-label="Table of contents" className="sticky top-28 max-h-[calc(100vh-9rem)] overflow-y-auto pb-6">
-      <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-white/40">On this page</p>
+      <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-white/50">On this page</p>
       <TocList items={items} active={active} />
     </nav>
   );
@@ -73,7 +73,7 @@ export function MobileTableOfContents({ items }: { items: TocItem[] }) {
     >
       <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-white/55 [&::-webkit-details-marker]:hidden">
         On this page
-        <span className="text-base leading-none text-white/40 transition-transform group-open:rotate-45">+</span>
+        <span className="text-base leading-none text-white/50 transition-transform group-open:rotate-45">+</span>
       </summary>
       <div className="px-4 pb-4">
         <TocList items={items} onNavigate={() => setOpen(false)} />

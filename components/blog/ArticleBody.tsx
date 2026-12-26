@@ -114,7 +114,7 @@ const components: Components = {
     return (
       <figure className="code-block my-7 overflow-hidden rounded-xl border border-white/10 bg-[#0b0d14]">
         <figcaption className="flex items-center justify-between border-b border-white/[0.07] bg-white/[0.02] py-1.5 pl-4 pr-1.5">
-          <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-white/40">
+          <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-white/50">
             <Icon className="h-3.5 w-3.5" aria-hidden />
             {lang || 'code'}
           </span>

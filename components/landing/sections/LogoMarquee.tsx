@@ -39,7 +39,7 @@ export function LogoMarquee() {
   return (
     <section className="relative border-y border-white/[0.06] py-14">
       <div className="mx-auto max-w-6xl px-6">
-        <p className="mb-10 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-white/35">
+        <p className="mb-10 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-white/50">
           Tools I build with
         </p>
         <div className="relative">

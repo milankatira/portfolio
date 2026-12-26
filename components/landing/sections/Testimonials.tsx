@@ -31,7 +31,7 @@ function QuoteCard({ t, hidden = false }: { t: Testimonial; hidden?: boolean }) 
           >
             {t.name}
           </a>
-          <span className="text-xs text-white/40">{t.title}</span>
+          <span className="text-xs text-white/50">{t.title}</span>
         </span>
       </figcaption>
     </figure>

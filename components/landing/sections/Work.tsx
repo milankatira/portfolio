@@ -103,7 +103,7 @@ function TechPills({ items, max = 6 }: { items: string[]; max?: number }) {
         </span>
       ))}
       {extra > 0 && (
-        <span className="rounded-full border border-white/[0.06] bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] leading-none text-white/40">
+        <span className="rounded-full border border-white/[0.06] bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] leading-none text-white/50">
           +{extra}
         </span>
       )}
@@ -139,7 +139,7 @@ function ProjectLinks({ project }: { project: Project }) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`View the ${project.title} source code on GitHub (opens in a new tab)`}
-        className="inline-flex items-center gap-1.5 rounded-sm text-sm text-white/45 outline-none transition-colors hover:text-white/80 focus-visible:ring-1 focus-visible:ring-white/40"
+        className="inline-flex items-center gap-1.5 rounded-sm text-sm text-white/50 outline-none transition-colors hover:text-white/80 focus-visible:ring-1 focus-visible:ring-white/40"
       >
         <Github className="h-4 w-4" />
         Code
@@ -192,7 +192,7 @@ export function Work() {
         <article className="card-lit group relative grid grid-cols-1 gap-8 rounded-2xl border border-white/[0.08] bg-white/[0.015] p-4 transition-colors duration-300 hover:border-white/15 md:grid-cols-2 md:p-6 lg:gap-12">
           <ProjectMedia src={featured.short} poster={featured.poster} accent={featured.accentColor} label={featured.title} />
           <div className="flex flex-col justify-center gap-5 md:py-4 md:pr-4">
-            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/35">
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/50">
               Featured · {featured.category}
             </span>
             <ProjectTitle project={featured} size="lg" />
@@ -222,7 +222,7 @@ export function Work() {
               <ProjectMedia src={project.short} poster={project.poster} accent={project.accentColor} label={project.title} />
               <div className="flex flex-1 flex-col gap-4 px-1">
                 <div className="flex flex-col gap-2">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/35">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/50">
                     {project.category}
                   </span>
                   <ProjectTitle project={project} size="md" />

@@ -18,7 +18,7 @@ export function Contact() {
 
         <div className="relative z-10 mx-auto flex max-w-2xl flex-col items-center">
           <Reveal>
-            <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-white/45">
+            <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-white/50">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden />
               {profile.availability}
             </span>

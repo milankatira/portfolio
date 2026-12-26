@@ -56,7 +56,7 @@ export function Blog({ posts }: BlogProps) {
                 )}
                 <div className="flex flex-1 flex-col gap-3.5 p-6">
                   {post.createdAt && (
-                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/35">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/50">
                       {formatDate(post.createdAt)}
                     </span>
                   )}

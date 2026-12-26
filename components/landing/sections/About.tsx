@@ -12,7 +12,7 @@ export function About() {
         {/* Narrative */}
         <div className="flex flex-col gap-6">
           <Reveal>
-            <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-white/45">
+            <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-white/50">
               <span className="h-px w-6 bg-white/25" aria-hidden />
               About
             </span>
@@ -87,7 +87,7 @@ export function About() {
                 {profile.location}
               </span>
             </div>
-            <figcaption className="mt-4 text-center font-mono lg:text-right text-[11px] uppercase tracking-[0.18em] text-white/40">
+            <figcaption className="mt-4 text-center font-mono lg:text-right text-[11px] uppercase tracking-[0.18em] text-white/50">
               {profile.name}&nbsp;/&nbsp;{profile.role}
             </figcaption>
           </figure>
