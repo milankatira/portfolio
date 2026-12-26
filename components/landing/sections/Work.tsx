@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useReducedMotion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Github, Play } from 'lucide-react';
@@ -9,14 +10,9 @@ import { Projects, type Project } from '@/data/projects';
 import { Reveal } from '@/components/landing/primitives/Reveal';
 import { SectionHeading } from '@/components/landing/primitives/SectionHeading';
 
-
-// Solid dark poster so the frame isn't blank before the clip loads (preload="none").
-const VIDEO_POSTER =
-  "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='16'%20height='10'%3E%3Crect%20width='16'%20height='10'%20fill='%2307070d'/%3E%3C/svg%3E";
-
 /** Lazy, hover-to-play preview. Plays on pointer hover, or on scroll-into-view
- *  for touch devices. `preload="none"` keeps 5 CDN videos off the critical path. */
-function ProjectMedia({ src, accent, label }: { src: string; accent: string; label: string }) {
+ *  for touch devices. `preload="none"` keeps the clips off the critical path. */
+function ProjectMedia({ src, poster, accent, label }: { src: string; poster: string; accent: string; label: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -57,10 +53,18 @@ function ProjectMedia({ src, accent, label }: { src: string; accent: string; lab
         style={{ background: `radial-gradient(120% 90% at 50% 0%, ${accent}, transparent 60%)` }}
         aria-hidden
       />
+      {/* Sits under the video, which is transparent until it has a frame. Not the
+          `poster` attribute: browsers fetch that eagerly, even off-screen. */}
+      <Image
+        src={poster}
+        alt=""
+        fill
+        sizes="(min-width: 768px) 540px, 100vw"
+        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+      />
       <video
         ref={videoRef}
         src={src}
-        poster={VIDEO_POSTER}
         muted
         loop
         playsInline
@@ -186,7 +190,7 @@ export function Work() {
       {/* Featured */}
       <Reveal className="mt-14" blur={false} y={24}>
         <article className="card-lit group relative grid grid-cols-1 gap-8 rounded-2xl border border-white/[0.08] bg-white/[0.015] p-4 transition-colors duration-300 hover:border-white/15 md:grid-cols-2 md:p-6 lg:gap-12">
-          <ProjectMedia src={featured.short} accent={featured.accentColor} label={featured.title} />
+          <ProjectMedia src={featured.short} poster={featured.poster} accent={featured.accentColor} label={featured.title} />
           <div className="flex flex-col justify-center gap-5 md:py-4 md:pr-4">
             <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/35">
               Featured · {featured.category}
@@ -215,7 +219,7 @@ export function Work() {
           // Stagger by column, not index: cards in later rows enter on their own scroll.
           <Reveal key={project.slug} delay={(i % 2) * 0.08} blur={false} y={24} className="h-full">
             <article className="card-lit group relative flex h-full flex-col gap-5 rounded-2xl border border-white/[0.08] bg-white/[0.015] p-4 transition-[transform,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-white/15 md:p-5">
-              <ProjectMedia src={project.short} accent={project.accentColor} label={project.title} />
+              <ProjectMedia src={project.short} poster={project.poster} accent={project.accentColor} label={project.title} />
               <div className="flex flex-1 flex-col gap-4 px-1">
                 <div className="flex flex-col gap-2">
                   <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/35">

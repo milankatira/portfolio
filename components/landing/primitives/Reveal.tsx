@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
+import { m, useReducedMotion } from 'framer-motion';
 import type { ReactNode } from 'react';
 
 interface RevealProps {
@@ -40,7 +40,7 @@ export function Reveal({
   // media query here caused a hydration mismatch); reduced motion just
   // makes the reveal instant.
   return (
-    <motion.div
+    <m.div
       className={className}
       initial={{ opacity: 0, y, ...(blur && { filter: 'blur(4px)' }) }}
       whileInView={{ opacity: 1, y: 0, ...(blur && { filter: 'blur(0px)' }) }}
@@ -48,6 +48,6 @@ export function Reveal({
       transition={reduce ? { duration: 0 } : { duration: 0.7, delay, ease: EASE_OUT }}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

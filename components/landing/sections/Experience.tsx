@@ -1,7 +1,7 @@
 'use client';
 
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { Calendar, MapPin } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { YEARS, experience } from '@/components/landing/data';
@@ -83,7 +83,7 @@ export function Experience() {
                 )}
               >
                 {selected && (
-                  <motion.span
+                  <m.span
                     layoutId="exp-tab-active"
                     aria-hidden
                     className="absolute inset-0 -z-10 rounded-xl border border-white/12 bg-white/[0.05]"
@@ -110,7 +110,7 @@ export function Experience() {
 
         {/* Panel: the card itself stays put and smoothly resizes; only its
             content crossfades, so switching tabs never makes the page jump. */}
-        <motion.div
+        <m.div
           id="exp-panel"
           role="tabpanel"
           aria-labelledby={`exp-tab-${active.id}`}
@@ -120,7 +120,7 @@ export function Experience() {
         >
           <div ref={panelRef}>
           <AnimatePresence mode="popLayout" initial={false}>
-          <motion.div
+          <m.div
             key={active.id}
             initial={{ opacity: 0, y: reduce ? 0 : 10 }}
             animate={{ opacity: 1, y: 0, transition: { duration: 0.35, delay: 0.08, ease: EASE_OUT } }}
@@ -165,10 +165,10 @@ export function Experience() {
                 );
               })}
             </ul>
-          </motion.div>
+          </m.div>
           </AnimatePresence>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

@@ -136,6 +136,22 @@ html {
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
 }
 
+/* Above-the-fold entrance (RevealOnLoad): runs from first paint, no JS */
+@keyframes reveal-on-load {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-y, 14px));
+  }
+}
+.reveal-on-load {
+  animation: reveal-on-load 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-load {
+    animation: none;
+  }
+}
+
 /* Hero scroll-cue dot travel */
 @keyframes scrollcue {
   0% {

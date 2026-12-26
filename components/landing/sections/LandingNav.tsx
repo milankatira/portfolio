@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 import { landingNav } from '@/components/landing/data';
 import { BrandMark } from '@/components/BrandMark';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { setScrollLocked } from '@/components/SmoothScroll';
 import { EASE_OUT } from '@/components/landing/primitives/Reveal';
 
@@ -94,7 +94,7 @@ export function LandingNav() {
                 )}
               >
                 {isActive && (
-                  <motion.span
+                  <m.span
                     layoutId="nav-active"
                     className="absolute inset-0 -z-10 rounded-full bg-white/[0.07]"
                     transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 32 }}
@@ -122,7 +122,7 @@ export function LandingNav() {
             className="relative flex h-9 w-9 items-center justify-center rounded-full border border-white/12 bg-white/[0.03] text-white/80 transition-transform active:scale-[0.94] md:hidden"
           >
             <AnimatePresence initial={false} mode="popLayout">
-              <motion.span
+              <m.span
                 key={open ? 'close' : 'menu'}
                 initial={{ opacity: 0, rotate: -45, scale: 0.6 }}
                 animate={{ opacity: 1, rotate: 0, scale: 1 }}
@@ -131,7 +131,7 @@ export function LandingNav() {
                 className="flex"
               >
                 {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-              </motion.span>
+              </m.span>
             </AnimatePresence>
           </button>
         </div>
@@ -140,7 +140,7 @@ export function LandingNav() {
       {/* Mobile sheet */}
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             key="sheet"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -148,7 +148,7 @@ export function LandingNav() {
             transition={{ duration: 0.3, ease: EASE_OUT }}
             className="fixed inset-0 z-40 flex flex-col bg-black-100/95 px-6 pb-10 pt-24 backdrop-blur-xl md:hidden"
           >
-            <motion.nav
+            <m.nav
               aria-label="Mobile"
               className="flex flex-col gap-1"
               initial="hidden"
@@ -160,7 +160,7 @@ export function LandingNav() {
               }}
             >
               {landingNav.map((link) => (
-                <motion.div
+                <m.div
                   key={link.href}
                   variants={{
                     hidden: { opacity: 0, y: reduce ? 0 : 12 },
@@ -181,10 +181,10 @@ export function LandingNav() {
                       <span className="h-1.5 w-1.5 rounded-full bg-white/70" aria-hidden />
                     )}
                   </Link>
-                </motion.div>
+                </m.div>
               ))}
-            </motion.nav>
-            <motion.div
+            </m.nav>
+            <m.div
               initial={{ opacity: 0, y: reduce ? 0 : 12 }}
               animate={{ opacity: 1, y: 0, transition: { duration: 0.45, delay: 0.3, ease: EASE_OUT } }}
               exit={{ opacity: 0, transition: { duration: 0.15 } }}
@@ -197,8 +197,8 @@ export function LandingNav() {
                 Let&rsquo;s talk
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
     </header>

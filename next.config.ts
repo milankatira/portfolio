@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
     goRoutes: true,
   },
   images: {
+    formats: ["image/avif", "image/webp"],
+    // Remote sources are fetched and re-encoded on a cache miss; keep results 31 days.
+    minimumCacheTTL: 2678400,
     dangerouslyAllowSVG: true,
     remotePatterns: [
       {
@@ -34,6 +37,17 @@ const nextConfig: NextConfig = {
         pathname: "/gh/milankatira/**",
       },
     ],
+  },
+  async headers() {
+    return [
+      {
+        // public/ files default to max-age=0. Not immutable: names aren't hashed.
+        source: "/projects/:file*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" },
+        ],
+      },
+    ];
   },
   async redirects() {
     return [{ source: "/landing", destination: "/", permanent: true }];

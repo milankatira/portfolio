@@ -14,8 +14,10 @@ export interface Project {
   description: string;
   /** Long-form overview for the details page (paragraphs separated by blank lines). */
   overview: string;
-  /** Looping preview clip. */
+  /** Looping preview clip, self-hosted at card size (960px wide, 30fps, no audio). */
   short: string;
+  /** Still shown until the clip plays. */
+  poster: string;
   cover: string;
   images: string[];
   /** Headline features, shown first and on cards. */
@@ -43,7 +45,8 @@ export const Projects: Project[] = [
       'Real-time event notifications (sales, sign-ups, errors) delivered straight to Discord, with a dashboard for tracking activity, Stripe-powered PRO plans and a simple API.',
     overview:
       'Ping Panda is a SaaS platform that turns application events (sales, sign-ups, errors and anything custom) into real-time Discord notifications.\n\nTeams send events through a small HTTP API, browse and filter them in a visual dashboard, and upgrade to a PRO plan through Stripe checkout. Authentication runs on Clerk and the whole codebase is written in TypeScript.',
-    short: `${CDN}/ping-panda.mp4`,
+    short: '/projects/ping-panda.mp4',
+    poster: '/projects/ping-panda.webp',
     cover: `${CDN}/ping-panda/ping-panda-1.png`,
     images: shots('ping-panda', 'ping-panda', 5),
     features: [
@@ -74,7 +77,8 @@ export const Projects: Project[] = [
       'Production-grade uptime monitoring with latency analytics, BullMQ background checks, Redis caching, incident management and public status pages.',
     overview:
       'Uptime is a monitoring and incident-response platform built for 24/7 observability of web services: real-time uptime tracking, per-endpoint latency analytics and alerting.\n\nBackground checks run on BullMQ workers with Redis as the cache layer, so checks stay fast and asynchronous. Clerk handles authentication and organization-level access, letting multiple teams collaborate with role-based controls. The codebase is a TurboRepo monorepo with separate apps and shared packages.',
-    short: `${CDN}/uptime.mp4`,
+    short: '/projects/uptime.mp4',
+    poster: '/projects/uptime.webp',
     cover: `${CDN}/uptime/uptime-main.png`,
     images: shots('uptime', 'uptime', 9),
     features: [
@@ -106,7 +110,8 @@ export const Projects: Project[] = [
       'Feedback analytics with customizable forms, sentiment and NPS dashboards, and Slack, email and Discord automations.',
     overview:
       'FeedSpark turns user opinions into actionable insights. Teams build branded feedback forms, collect responses from multiple touchpoints and see them broken down by sentiment, rating distribution and NPS.\n\nAutomations route feedback to Slack, email or Discord (for example, alerting the team when a rating is 2 or lower), so teams can close the loop quickly.',
-    short: `${CDN}/feed-spark.mp4`,
+    short: '/projects/feed-spark.mp4',
+    poster: '/projects/feed-spark.webp',
     cover: `${CDN}/feed-spark/feed-spark-main.png`,
     images: shots('feed-spark', 'feed-spark', 8),
     features: [
@@ -138,7 +143,8 @@ export const Projects: Project[] = [
       'Feature voting and user-feedback platform that helps product managers collect, prioritize and act on what users ask for.',
     overview:
       'Shipright is a user feedback and feature-voting platform. Product managers collect requests, let users vote on them, and track everything from one dashboard.\n\nBoards can be themed to match a brand, and real-time analytics show which requests are gaining momentum, so teams prioritize what users actually want.',
-    short: `${CDN}/shipright.mp4`,
+    short: '/projects/shipright.mp4',
+    poster: '/projects/shipright.webp',
     cover: `${CDN}/shipright/shipright-1.png`,
     images: shots('shipright', 'shipright', 6),
     features: [
@@ -164,7 +170,8 @@ export const Projects: Project[] = [
       'No-code popup builder with a visual editor, live preview, targeting rules and a one-line embed script for any website.',
     overview:
       'UsePopup is a lightweight SaaS for building custom notification popups. A visual editor with live preview lets users design popups, then target and deploy them across multiple websites with a single embed script.\n\nEach site gets its own script, and targeting rules (schedules, triggers and domain filters) control when popups appear.',
-    short: `${CDN}/popup.mp4`,
+    short: '/projects/popup.mp4',
+    poster: '/projects/popup.webp',
     cover: `${CDN}/use-popup/use-popup-1.png`,
     images: shots('use-popup', 'use-popup', 8),
     features: [

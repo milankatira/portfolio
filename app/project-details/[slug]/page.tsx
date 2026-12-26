@@ -10,6 +10,7 @@ import { landingFontVars } from '@/components/landing/fonts';
 import { LandingNav } from '@/components/landing/sections/LandingNav';
 import { Footer } from '@/components/ui/footer-section';
 import { Reveal } from '@/components/landing/primitives/Reveal';
+import { RevealOnLoad } from '@/components/landing/primitives/RevealOnLoad';
 import { CtaButton } from '@/components/landing/primitives/CtaButton';
 import { GlowBackground } from '@/components/landing/primitives/GlowBackground';
 
@@ -98,7 +99,7 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
         <section id="top" className="relative overflow-hidden px-6 pb-16 pt-32 md:pb-20 md:pt-40">
           <GlowBackground glow="top" />
           <div className="relative z-10 mx-auto max-w-5xl">
-            <Reveal>
+            <RevealOnLoad>
               <Link
                 href="/#work"
                 className="group inline-flex items-center gap-1.5 rounded-sm text-sm text-white/55 outline-none transition-colors hover:text-white focus-visible:ring-1 focus-visible:ring-white/40"
@@ -106,23 +107,23 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
                 <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
                 All projects
               </Link>
-            </Reveal>
+            </RevealOnLoad>
 
-            <Reveal delay={0.05}>
+            <RevealOnLoad delay={0.05}>
               <p className="mt-10 inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.18em] text-white/45">
                 <span className="h-2 w-2 rounded-full" style={{ backgroundColor: project.accentColor }} aria-hidden />
                 {project.category} · {project.status}
               </p>
-            </Reveal>
-            <Reveal delay={0.1}>
+            </RevealOnLoad>
+            <RevealOnLoad delay={0.1}>
               <h1 className="mt-5 font-display text-[clamp(2.5rem,7vw,4.75rem)] font-semibold leading-[1] tracking-[-0.03em]">
                 {project.title}
               </h1>
-            </Reveal>
-            <Reveal delay={0.15}>
+            </RevealOnLoad>
+            <RevealOnLoad delay={0.15}>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/60">{project.goal}</p>
-            </Reveal>
-            <Reveal delay={0.2}>
+            </RevealOnLoad>
+            <RevealOnLoad delay={0.2}>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <CtaButton href={project.link} variant="primary" external>
                   Visit live site
@@ -133,13 +134,13 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
                   Source code
                 </CtaButton>
               </div>
-            </Reveal>
+            </RevealOnLoad>
           </div>
         </section>
 
         {/* Cover */}
         <section className="mx-auto max-w-6xl px-6">
-          <Reveal>
+          <RevealOnLoad>
             <div className="card-lit relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#07070d]">
               <Image
                 src={project.cover}
@@ -151,7 +152,7 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
                 className="h-auto w-full"
               />
             </div>
-          </Reveal>
+          </RevealOnLoad>
         </section>
 
         {/* Overview + stack */}

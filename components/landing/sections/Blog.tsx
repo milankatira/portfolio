@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { toSlug } from '@/utils/slug';
@@ -43,13 +44,13 @@ export function Blog({ posts }: BlogProps) {
                 className="card-lit group flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.015] transition-[transform,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-white/15"
               >
                 {post.thumbnail && (
-                  <div className="aspect-[16/9] overflow-hidden">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                  <div className="relative aspect-[16/9] overflow-hidden">
+                    <Image
                       src={post.thumbnail}
                       alt={`Cover image for “${post.title}”`}
-                      loading="lazy"
-                      className="h-full w-full object-cover opacity-80 transition-[transform,opacity] duration-700 ease-out group-hover:scale-[1.03] group-hover:opacity-100 motion-reduce:transition-none"
+                      fill
+                      sizes="(min-width: 768px) 360px, 100vw"
+                      className="object-cover opacity-80 transition-[transform,opacity] duration-700 ease-out group-hover:scale-[1.03] group-hover:opacity-100 motion-reduce:transition-none"
                     />
                   </div>
                 )}

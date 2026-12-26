@@ -2,7 +2,7 @@ import './globals.css';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import { ThemeProvider } from '@/components/theme/theme-provider';
-import { Toaster } from '@/components/ui/toaster';
+import { MotionProvider } from '@/components/MotionProvider';
 import { ProgressBarWrapper } from '@/components/progress-bar-wrapper';
 import Script from 'next/script';
 import { SmoothScroll } from '@/components/SmoothScroll';
@@ -57,8 +57,8 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className={`${inter.className} bg-black-100`}>
-        <Script src="https://www.googletagmanager.com/gtag/js?id=G-L77M2ZG6HP" strategy="afterInteractive" />
-        <Script id="google-analytics">
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-L77M2ZG6HP" strategy="lazyOnload" />
+        <Script id="google-analytics" strategy="lazyOnload">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
@@ -75,9 +75,10 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <div className="relative min-h-screen flex flex-col">
-            <main className="flex-grow">{children}</main>
+            <main className="flex-grow">
+              <MotionProvider>{children}</MotionProvider>
+            </main>
           </div>
-          <Toaster />
         </ThemeProvider>
         <Analytics />
       </body>
