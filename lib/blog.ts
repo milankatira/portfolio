@@ -25,10 +25,10 @@ export interface TocItem {
   level: 2 | 3;
 }
 
-/** All posts, newest first. Cached per request so metadata + page share one query. */
+/** All public posts, newest first. Cached per request so metadata + page share one query. */
 export const getAllPosts = cache(async (): Promise<Post[]> => {
   await connectDB();
-  const posts = await BlogPostModel.find({}).sort({ createdAt: -1 }).lean();
+  const posts = await BlogPostModel.find({ isPublic: true }).sort({ createdAt: -1 }).lean();
   return JSON.parse(JSON.stringify(posts));
 });
 
