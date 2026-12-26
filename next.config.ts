@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
     goRoutes: true,
   },
   images: {
+    formats: ["image/avif", "image/webp"],
+    // Remote sources are fetched and re-encoded on a cache miss; keep results 31 days.
+    minimumCacheTTL: 2678400,
     dangerouslyAllowSVG: true,
     remotePatterns: [
       {
