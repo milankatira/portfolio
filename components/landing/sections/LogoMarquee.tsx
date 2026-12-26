@@ -43,7 +43,7 @@ export function LogoMarquee() {
           Tools I build with
         </p>
         <div className="relative">
-          <Marquee pauseOnHover className="[--duration:34s] [--gap:3.5rem]">
+          <Marquee pauseOnHover repeat={3} className="[--duration:34s] [--gap:3.5rem]">
             {tools.map(({ label, Icon }) => (
               <div key={label} className="flex items-center" title={label}>
                 <Icon
