@@ -14,28 +14,28 @@ export function Hero() {
     >
       <GlowBackground glow="top" />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center text-center">
-        <RevealOnLoad delay={0}>
+      <div className="relative z-10 mx-auto flex w-full max-w-4xl [--reveal-opacity:1] flex-col items-center text-center">
+        <RevealOnLoad>
           <Pill dot>{profile.availability}</Pill>
         </RevealOnLoad>
 
         <h1 className="mt-8 font-display text-[clamp(2.75rem,8.5vw,6.25rem)] font-semibold leading-[0.98] tracking-[-0.03em] text-white">
-          <RevealOnLoad delay={0.08} y={22}>
+          <RevealOnLoad y={22}>
             <span className="block">I design & ship</span>
           </RevealOnLoad>
-          <RevealOnLoad delay={0.16} y={22}>
+          <RevealOnLoad y={22}>
             <span className="block">
               <GradientText className="font-serif text-[1.06em] font-normal italic" animate>
                 full-stack products
               </GradientText>
             </span>
           </RevealOnLoad>
-          <RevealOnLoad delay={0.24} y={22}>
+          <RevealOnLoad y={22}>
             <span className="block">that scale.</span>
           </RevealOnLoad>
         </h1>
 
-        <RevealOnLoad delay={0.36}>
+        <RevealOnLoad>
           <p className="mt-7 max-w-xl text-pretty text-base leading-relaxed text-white/60 sm:text-lg">
             {YEARS}+ years turning ambiguous ideas into resilient web apps and media
             infrastructure — currently&nbsp;
@@ -43,7 +43,7 @@ export function Hero() {
           </p>
         </RevealOnLoad>
 
-        <RevealOnLoad delay={0.46}>
+        <RevealOnLoad>
           <div className="mt-9 flex w-full max-w-xs flex-col items-stretch gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
             <CtaButton href="#work" variant="primary">
               View selected work
