@@ -2,6 +2,7 @@ import './globals.css';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import { ThemeProvider } from '@/components/theme/theme-provider';
+import { MotionProvider } from '@/components/MotionProvider';
 import { ProgressBarWrapper } from '@/components/progress-bar-wrapper';
 import Script from 'next/script';
 import { SmoothScroll } from '@/components/SmoothScroll';
@@ -74,7 +75,9 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <div className="relative min-h-screen flex flex-col">
-            <main className="flex-grow">{children}</main>
+            <main className="flex-grow">
+              <MotionProvider>{children}</MotionProvider>
+            </main>
           </div>
         </ThemeProvider>
         <Analytics />

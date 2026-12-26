@@ -2,7 +2,7 @@
 
 import React from 'react';
 import type { ComponentProps, ReactNode } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { m, useReducedMotion } from 'framer-motion';
 import { GithubIcon, LinkedinIcon, MailIcon, TwitterIcon } from 'lucide-react';
 import { profile } from '@/components/landing/data';
 import { BrandMark } from '@/components/BrandMark';
@@ -106,7 +106,7 @@ export function Footer() {
 
 type ViewAnimationProps = {
   delay?: number;
-  className?: ComponentProps<typeof motion.div>['className'];
+  className?: ComponentProps<typeof m.div>['className'];
   children: ReactNode;
 };
 
@@ -116,7 +116,7 @@ function AnimatedContainer({ className, delay = 0.1, children }: ViewAnimationPr
   // Same markup on server and client (no hydration mismatch); reduced motion
   // only makes it instant.
   return (
-    <motion.div
+    <m.div
       initial={{ filter: 'blur(4px)', y: 12, opacity: 0 }}
       whileInView={{ filter: 'blur(0px)', y: 0, opacity: 1 }}
       viewport={{ once: true, margin: '0px 0px -40px 0px' }}
@@ -124,6 +124,6 @@ function AnimatedContainer({ className, delay = 0.1, children }: ViewAnimationPr
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
