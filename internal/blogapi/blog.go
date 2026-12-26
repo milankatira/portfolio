@@ -72,7 +72,7 @@ var listProjection = bson.D{
 	{Key: "isPublic", Value: 1}, {Key: "createdAt", Value: 1}, {Key: "updatedAt", Value: 1},
 }
 
-// listPosts returns all posts, newest first.
+// listPosts returns all public posts, newest first.
 func listPosts(r *http.Request) ([]Post, error) {
 	coll, err := collection()
 	if err != nil {
@@ -80,7 +80,7 @@ func listPosts(r *http.Request) ([]Post, error) {
 	}
 	ctx, cancel := queryCtx(r.Context())
 	defer cancel()
-	cur, err := coll.Find(ctx, bson.D{}, options.Find().
+	cur, err := coll.Find(ctx, bson.D{{Key: "isPublic", Value: true}}, options.Find().
 		SetProjection(listProjection).
 		SetSort(bson.D{{Key: "createdAt", Value: -1}}))
 	if err != nil {
@@ -108,7 +108,7 @@ func BlogList(w http.ResponseWriter, r *http.Request) {
 }
 
 // BlogByTitle handles GET /api/blog/{id}, where id is the post title
-// (matched exactly, case-insensitive).
+// (matched exactly, case-insensitive). Drafts are reported as not found.
 func BlogByTitle(w http.ResponseWriter, r *http.Request, id string) {
 	title := strings.TrimSpace(id)
 	if title == "" {
@@ -125,7 +125,7 @@ func BlogByTitle(w http.ResponseWriter, r *http.Request, id string) {
 	var raw rawPost
 	err = coll.FindOne(ctx, bson.D{{Key: "title", Value: bson.Regex{
 		Pattern: "^" + regexp.QuoteMeta(title) + "$", Options: "i",
-	}}}).Decode(&raw)
+	}}, {Key: "isPublic", Value: true}}).Decode(&raw)
 	if errors.Is(err, mongo.ErrNoDocuments) {
 		writeJSON(w, http.StatusNotFound, map[string]string{"message": "Blog post not found"})
 		return
