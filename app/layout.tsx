@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
   },
-  icons: { icon: '/milan_katira.jpeg', apple: '/milan_katira.jpeg' },
+  icons: { icon: '/icon-64.png', apple: '/apple-icon-180.jpeg' },
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
