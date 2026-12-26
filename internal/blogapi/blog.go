@@ -139,6 +139,10 @@ func BlogByTitle(w http.ResponseWriter, r *http.Request, id string) {
 
 func writeJSON(w http.ResponseWriter, status int, v any) {
 	w.Header().Set("Content-Type", "application/json")
+	if status == http.StatusOK {
+		// Same CDN policy as the sitemap; errors and 404s stay uncached.
+		w.Header().Set("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400")
+	}
 	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(v)
 }
