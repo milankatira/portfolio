@@ -2,7 +2,6 @@ import './globals.css';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import { ThemeProvider } from '@/components/theme/theme-provider';
-import { Toaster } from '@/components/ui/toaster';
 import { ProgressBarWrapper } from '@/components/progress-bar-wrapper';
 import Script from 'next/script';
 import { SmoothScroll } from '@/components/SmoothScroll';
@@ -77,7 +76,6 @@ export default function RootLayout({
           <div className="relative min-h-screen flex flex-col">
             <main className="flex-grow">{children}</main>
           </div>
-          <Toaster />
         </ThemeProvider>
         <Analytics />
       </body>
