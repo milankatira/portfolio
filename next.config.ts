@@ -35,6 +35,17 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async headers() {
+    return [
+      {
+        // public/ files default to max-age=0. Not immutable: names aren't hashed.
+        source: "/projects/:file*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [{ source: "/landing", destination: "/", permanent: true }];
   },
