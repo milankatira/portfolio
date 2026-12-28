@@ -24,7 +24,7 @@ exports.Projects = [
             'Discord API',
             'Tailwind CSS'
         ],
-        link: "https://pingpanda-fj5a.onrender.com/",
+        link: "https://pingpanda.milankatira.com/",
         sourceCode: "https://github.com/milankatira/pingpanda",
         featured: true,
         accentColor: "#06b6d4",

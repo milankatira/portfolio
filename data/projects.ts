@@ -26,13 +26,15 @@ export interface Project {
   moreFeatures: string[];
   technologies: string[];
   link: string;
-  sourceCode: string;
+  /** Leave out while the repo is private, so no dead link is shown. */
+  sourceCode?: string;
   featured: boolean;
   accentColor: string;
 }
 
-const shots = (folder: string, prefix: string, count: number) =>
-  Array.from({ length: count }, (_, i) => `${CDN}/${folder}/${prefix}-${i + 1}.png`);
+/** Self-hosted captures of the current designs: public/projects/shots/<name>-<n>.webp */
+const localShots = (name: string, count: number) =>
+  Array.from({ length: count }, (_, i) => `/projects/shots/${name}-${i + 1}.webp`);
 
 export const Projects: Project[] = [
   {
@@ -45,10 +47,10 @@ export const Projects: Project[] = [
       'Real-time event notifications (sales, sign-ups, errors) delivered straight to Discord, with a dashboard for tracking activity, Stripe-powered PRO plans and a simple API.',
     overview:
       'Ping Panda is a SaaS platform that turns application events (sales, sign-ups, errors and anything custom) into real-time Discord notifications.\n\nTeams send events through a small HTTP API, browse and filter them in a visual dashboard, and upgrade to a PRO plan through Stripe checkout. Authentication runs on Clerk and the whole codebase is written in TypeScript.',
-    short: '/projects/ping-panda.mp4',
-    poster: '/projects/ping-panda.webp',
-    cover: `${CDN}/ping-panda/ping-panda-1.png`,
-    images: shots('ping-panda', 'ping-panda', 5),
+    short: '/projects/ping-panda-v2.mp4',
+    poster: '/projects/ping-panda-v2.webp',
+    cover: '/projects/shots/ping-panda-main.webp',
+    images: [...localShots('ping-panda-app', 4), ...localShots('ping-panda', 2)],
     features: [
       'Real-time event messages delivered via Discord',
       'Event monitoring dashboard with categories and filters',
@@ -62,8 +64,7 @@ export const Projects: Project[] = [
       '100% TypeScript',
     ],
     technologies: ['Next.js', 'TypeScript', 'Node.js', 'Prisma', 'PostgreSQL', 'Stripe', 'Discord API', 'Clerk', 'Tailwind CSS'],
-    link: 'https://pingpanda-fj5a.onrender.com/',
-    sourceCode: 'https://github.com/milankatira/pingpanda',
+    link: 'https://pingpanda.milankatira.com/',
     featured: true,
     accentColor: '#06b6d4',
   },
@@ -77,10 +78,10 @@ export const Projects: Project[] = [
       'Production-grade uptime monitoring with latency analytics, BullMQ background checks, Redis caching, incident management and public status pages.',
     overview:
       'Uptime is a monitoring and incident-response platform built for 24/7 observability of web services: real-time uptime tracking, per-endpoint latency analytics and alerting.\n\nBackground checks run on BullMQ workers with Redis as the cache layer, so checks stay fast and asynchronous. Clerk handles authentication and organization-level access, letting multiple teams collaborate with role-based controls. The codebase is a TurboRepo monorepo with separate apps and shared packages.',
-    short: '/projects/uptime.mp4',
-    poster: '/projects/uptime.webp',
-    cover: `${CDN}/uptime/uptime-main.png`,
-    images: shots('uptime', 'uptime', 9),
+    short: '/projects/uptime-v2.mp4',
+    poster: '/projects/uptime-v2.webp',
+    cover: '/projects/shots/uptime-main.webp',
+    images: localShots('uptime-app', 8),
     features: [
       'Real-time uptime and latency tracking per endpoint',
       'BullMQ workers for distributed background checks',
@@ -110,10 +111,10 @@ export const Projects: Project[] = [
       'Feedback analytics with customizable forms, sentiment and NPS dashboards, and Slack, email and Discord automations.',
     overview:
       'FeedSpark turns user opinions into actionable insights. Teams build branded feedback forms, collect responses from multiple touchpoints and see them broken down by sentiment, rating distribution and NPS.\n\nAutomations route feedback to Slack, email or Discord (for example, alerting the team when a rating is 2 or lower), so teams can close the loop quickly.',
-    short: '/projects/feed-spark.mp4',
-    poster: '/projects/feed-spark.webp',
-    cover: `${CDN}/feed-spark/feed-spark-main.png`,
-    images: shots('feed-spark', 'feed-spark', 8),
+    short: '/projects/feed-spark-v2.mp4',
+    poster: '/projects/feed-spark-v2.webp',
+    cover: '/projects/shots/feed-spark-main.webp',
+    images: localShots('feed-spark', 6),
     features: [
       'Customizable feedback forms with live preview and theming',
       'Sentiment, rating distribution and NPS analytics',
@@ -146,7 +147,11 @@ export const Projects: Project[] = [
     short: '/projects/shipright.mp4',
     poster: '/projects/shipright.webp',
     cover: `${CDN}/shipright/shipright-1.png`,
-    images: shots('shipright', 'shipright', 6),
+    images: [
+      ...localShots('shipright-app', 4),
+      `${CDN}/shipright/shipright-2.png`,
+      `${CDN}/shipright/shipright-3.png`,
+    ],
     features: [
       'Feature voting with prioritization',
       'Real-time analytics dashboard',
@@ -170,10 +175,10 @@ export const Projects: Project[] = [
       'No-code popup builder with a visual editor, live preview, targeting rules and a one-line embed script for any website.',
     overview:
       'UsePopup is a lightweight SaaS for building custom notification popups. A visual editor with live preview lets users design popups, then target and deploy them across multiple websites with a single embed script.\n\nEach site gets its own script, and targeting rules (schedules, triggers and domain filters) control when popups appear.',
-    short: '/projects/popup.mp4',
-    poster: '/projects/popup.webp',
-    cover: `${CDN}/use-popup/use-popup-1.png`,
-    images: shots('use-popup', 'use-popup', 8),
+    short: '/projects/popup-v2.mp4',
+    poster: '/projects/popup-v2.webp',
+    cover: '/projects/shots/use-popup-main.webp',
+    images: [...localShots('use-popup-app', 4), ...localShots('use-popup', 4)],
     features: [
       'Visual popup editor with live preview',
       'Targeting by schedule, trigger and domain',

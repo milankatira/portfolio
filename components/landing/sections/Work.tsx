@@ -134,16 +134,18 @@ function ProjectLinks({ project }: { project: Project }) {
         Live site
         <ArrowUpRight className="h-4 w-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
       </a>
-      <a
-        href={project.sourceCode}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`View the ${project.title} source code on GitHub (opens in a new tab)`}
-        className="inline-flex items-center gap-1.5 rounded-sm text-sm text-white/50 outline-none transition-colors hover:text-white/80 focus-visible:ring-1 focus-visible:ring-white/40"
-      >
-        <Github className="h-4 w-4" />
-        Code
-      </a>
+      {project.sourceCode && (
+        <a
+          href={project.sourceCode}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`View the ${project.title} source code on GitHub (opens in a new tab)`}
+          className="inline-flex items-center gap-1.5 rounded-sm text-sm text-white/50 outline-none transition-colors hover:text-white/80 focus-visible:ring-1 focus-visible:ring-white/40"
+        >
+          <Github className="h-4 w-4" />
+          Code
+        </a>
+      )}
     </div>
   );
 }

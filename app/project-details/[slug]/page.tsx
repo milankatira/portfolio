@@ -80,7 +80,7 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
     description: project.description,
     applicationCategory: 'WebApplication',
     operatingSystem: 'Web',
-    image: project.images,
+    image: project.images.map((src) => new URL(src, SITE_URL).href),
     url: `${SITE_URL}/project-details/${project.slug}`,
     sameAs: project.sourceCode,
     author: { '@type': 'Person', name: 'Milan Katira', url: SITE_URL },
@@ -129,10 +129,12 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
                   Visit live site
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </CtaButton>
-                <CtaButton href={project.sourceCode} variant="ghost" external>
-                  <Github className="h-4 w-4" />
-                  Source code
-                </CtaButton>
+                {project.sourceCode && (
+                  <CtaButton href={project.sourceCode} variant="ghost" external>
+                    <Github className="h-4 w-4" />
+                    Source code
+                  </CtaButton>
+                )}
               </div>
             </RevealOnLoad>
           </div>
@@ -211,7 +213,7 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
                       width={1200}
                       height={750}
                       sizes="(min-width: 768px) 540px, 100vw"
-                      className="h-auto w-full"
+                      className="aspect-[16/10] w-full object-cover object-top"
                     />
                   </div>
                 </Reveal>
