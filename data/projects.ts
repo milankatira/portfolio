@@ -10,6 +10,10 @@ export interface Project {
   status: 'Completed' | 'In progress';
   /** One-line problem statement shown on the card and the details hero. */
   goal: string;
+  /** Follows the project name in the page title. Keep it under about 30 characters. */
+  seoTagline: string;
+  /** schema.org applicationCategory, using a value Google supports. */
+  appCategory: 'BusinessApplication' | 'DeveloperApplication';
   /** Short summary for cards and meta descriptions. */
   description: string;
   /** Long-form overview for the details page (paragraphs separated by blank lines). */
@@ -43,6 +47,8 @@ export const Projects: Project[] = [
     category: 'SaaS · Event monitoring',
     status: 'Completed',
     goal: 'Real-time SaaS insights delivered as Discord alerts for the events that matter.',
+    seoTagline: 'SaaS Alerts in Discord',
+    appCategory: 'DeveloperApplication',
     description:
       'Real-time event notifications (sales, sign-ups, errors) delivered straight to Discord, with a dashboard for tracking activity, Stripe-powered PRO plans and a simple API.',
     overview:
@@ -74,6 +80,8 @@ export const Projects: Project[] = [
     category: 'Monitoring · Incident response',
     status: 'Completed',
     goal: 'Real-time monitoring, alerting and incident management for websites and APIs.',
+    seoTagline: 'Website & API Monitoring',
+    appCategory: 'DeveloperApplication',
     description:
       'Production-grade uptime monitoring with latency analytics, BullMQ background checks, Redis caching, incident management and public status pages.',
     overview:
@@ -107,6 +115,8 @@ export const Projects: Project[] = [
     category: 'SaaS · Feedback analytics',
     status: 'Completed',
     goal: 'Help product teams gather, analyze and act on customer feedback.',
+    seoTagline: 'Customer Feedback Analytics',
+    appCategory: 'BusinessApplication',
     description:
       'Feedback analytics with customizable forms, sentiment and NPS dashboards, and Slack, email and Discord automations.',
     overview:
@@ -140,6 +150,8 @@ export const Projects: Project[] = [
     category: 'SaaS · Product feedback',
     status: 'Completed',
     goal: 'Let product teams collect feature requests and prioritize the roadmap by votes.',
+    seoTagline: 'Feature Voting Platform',
+    appCategory: 'BusinessApplication',
     description:
       'Feature voting and user-feedback platform that helps product managers collect, prioritize and act on what users ask for.',
     overview:
@@ -171,6 +183,8 @@ export const Projects: Project[] = [
     category: 'SaaS · No-code widgets',
     status: 'Completed',
     goal: 'Create, customize and deploy notification popups across sites without writing code.',
+    seoTagline: 'No-Code Popup Builder',
+    appCategory: 'BusinessApplication',
     description:
       'No-code popup builder with a visual editor, live preview, targeting rules and a one-line embed script for any website.',
     overview:

@@ -17,7 +17,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  alternates: { canonical: '/' },
+  // No canonical here: child pages would inherit it and point at the home page.
   title: { default: SITE_TITLE, template: `%s | ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
@@ -68,9 +68,10 @@ export default function RootLayout({
         <ProgressBarWrapper />
         <SmoothScroll />
         <div className="relative min-h-screen flex flex-col">
-          <main className="flex-grow">
+          {/* Each page renders its own <main>. */}
+          <div className="flex-grow">
             <MotionProvider>{children}</MotionProvider>
-          </main>
+          </div>
         </div>
         <Analytics />
       </body>
