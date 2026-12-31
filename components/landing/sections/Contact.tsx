@@ -51,10 +51,10 @@ export function Contact() {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={label}
                     className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.02] text-white/60 transition-[border-color,color,transform] duration-200 hover:-translate-y-0.5 hover:border-white/25 hover:text-white active:scale-95"
                   >
-                    <Icon className="h-5 w-5" />
+                    <Icon className="h-5 w-5" aria-hidden />
+                    <span className="sr-only">{label}</span>
                   </a>
                 ))}
               </div>

@@ -31,18 +31,32 @@ function rehypeHeadingIds() {
 
 const SHELL = new Set(['bash', 'sh', 'shell', 'zsh', 'console', 'text', 'txt']);
 
-function Heading({ as: Tag, id, children, className }: { as: 'h2' | 'h3'; id?: string; children: React.ReactNode; className: string }) {
+function hasLink(node?: HastNode): boolean {
+  return !!node && (node.tagName === 'a' || (node.children ?? []).some(hasLink));
+}
+
+interface HeadingProps {
+  as: 'h2' | 'h3';
+  node?: HastNode;
+  id?: string;
+  children?: React.ReactNode;
+  className: string;
+}
+
+/** The heading text is its own permalink, so the link has real anchor text. */
+function Heading({ as: Tag, node, id, children, className }: HeadingProps) {
   return (
     <Tag id={id} className={`group scroll-mt-28 ${className}`}>
-      {children}
-      {id && (
-        <a
-          href={`#${id}`}
-          aria-label="Link to this section"
-          className="ml-2 inline-flex align-middle text-white/0 transition-colors group-hover:text-white/35 hover:!text-white/70 focus-visible:text-white/70"
-        >
-          <Link2 className="h-4 w-4" />
+      {id && !hasLink(node) ? (
+        <a href={`#${id}`} className="rounded-sm outline-none focus-visible:ring-1 focus-visible:ring-white/40">
+          {children}
+          <Link2
+            aria-hidden
+            className="ml-2 inline-block h-4 w-4 align-middle text-white/0 transition-colors group-hover:text-white/35"
+          />
         </a>
+      ) : (
+        children // Links can't be nested, so a heading that contains one gets no permalink.
       )}
     </Tag>
   );
@@ -53,9 +67,9 @@ const h3Class = 'mt-10 mb-3 font-display text-xl font-semibold leading-snug trac
 
 const components: Components = {
   // A post has exactly one <h1> (the title), so markdown h1s render as h2.
-  h1: ({ node, children, id }) => <Heading as="h2" id={id} className={h2Class}>{children}</Heading>,
-  h2: ({ node, children, id }) => <Heading as="h2" id={id} className={h2Class}>{children}</Heading>,
-  h3: ({ node, children, id }) => <Heading as="h3" id={id} className={h3Class}>{children}</Heading>,
+  h1: ({ node, children, id }) => <Heading as="h2" node={node as HastNode} id={id} className={h2Class}>{children}</Heading>,
+  h2: ({ node, children, id }) => <Heading as="h2" node={node as HastNode} id={id} className={h2Class}>{children}</Heading>,
+  h3: ({ node, children, id }) => <Heading as="h3" node={node as HastNode} id={id} className={h3Class}>{children}</Heading>,
   h4: ({ node, ...props }) => <h4 {...props} className="mt-8 mb-2 font-display text-lg font-semibold text-white" />,
   p: ({ node, ...props }) => <p {...props} className="my-5 text-[17px] leading-[1.8] text-white/70" />,
   ul: ({ node, ...props }) => (

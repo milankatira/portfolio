@@ -21,16 +21,20 @@ function QuoteCard({ t, hidden = false }: { t: Testimonial; hidden?: boolean }) 
           {initials}
         </span>
         <span className="flex flex-col">
-          <a
-            href={t.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            tabIndex={hidden ? -1 : undefined}
-            aria-label={`${t.name} on LinkedIn — ${t.title}`}
-            className="w-fit rounded-sm text-sm font-medium text-white underline-offset-2 outline-none transition-colors hover:text-white/80 hover:underline focus-visible:ring-1 focus-visible:ring-white/40"
-          >
-            {t.name}
-          </a>
+          {t.linkedin ? (
+            <a
+              href={t.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={hidden ? -1 : undefined}
+              aria-label={`${t.name} on LinkedIn — ${t.title}`}
+              className="w-fit rounded-sm text-sm font-medium text-white underline-offset-2 outline-none transition-colors hover:text-white/80 hover:underline focus-visible:ring-1 focus-visible:ring-white/40"
+            >
+              {t.name}
+            </a>
+          ) : (
+            <span className="text-sm font-medium text-white">{t.name}</span>
+          )}
           <span className="text-xs text-white/50">{t.title}</span>
         </span>
       </figcaption>

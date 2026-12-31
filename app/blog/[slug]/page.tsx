@@ -77,7 +77,9 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound();
 
   const all = await getAllPosts();
-  const related = all.filter((p) => p._id !== post._id).slice(0, 3);
+  // The next three posts, wrapping around, so every post gets linked and not just the newest.
+  const index = all.findIndex((p) => p._id === post._id);
+  const related = [...all.slice(index + 1), ...all.slice(0, index)].slice(0, 3);
   const toc = extractToc(post.content);
   const minutes = readingMinutes(post.content);
   const description = postDescription(post);

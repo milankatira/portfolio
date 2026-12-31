@@ -23,11 +23,13 @@ export function ShareButtons({ url, title }: { url: string; title: string }) {
 
   return (
     <div className="flex items-center gap-2">
-      <a className={btn} href={`https://twitter.com/intent/tweet?url=${u}&text=${t}&via=milankatira26`} target="_blank" rel="noopener noreferrer" aria-label="Share on X / Twitter">
-        <Twitter className="h-4 w-4" />
+      <a className={btn} href={`https://twitter.com/intent/tweet?url=${u}&text=${t}&via=milankatira26`} target="_blank" rel="noopener noreferrer">
+        <Twitter className="h-4 w-4" aria-hidden />
+        <span className="sr-only">Share on X / Twitter</span>
       </a>
-      <a className={btn} href={`https://www.linkedin.com/sharing/share-offsite/?url=${u}`} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
-        <Linkedin className="h-4 w-4" />
+      <a className={btn} href={`https://www.linkedin.com/sharing/share-offsite/?url=${u}`} target="_blank" rel="noopener noreferrer">
+        <Linkedin className="h-4 w-4" aria-hidden />
+        <span className="sr-only">Share on LinkedIn</span>
       </a>
       <button type="button" className={btn} onClick={copy} aria-label={copied ? 'Link copied' : 'Copy link'}>
         {copied ? <Check className="h-4 w-4 text-emerald-400" /> : <Link2 className="h-4 w-4" />}
