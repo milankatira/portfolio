@@ -5,6 +5,10 @@ import { SITE_URL } from '@/lib/site';
 
 export const revalidate = 3600;
 
+/** Next.js writes image URLs into the XML as is, so a raw "&" makes the whole sitemap invalid. */
+const escapeXml = (url: string) =>
+  url.replace(/&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[\da-f]+);)/gi, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let posts: Awaited<ReturnType<typeof getAllPosts>> = [];
   try {
@@ -20,7 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: post.updatedAt || post.createdAt,
     changeFrequency: 'monthly',
     priority: 0.8,
-    images: post.thumbnail ? [post.thumbnail] : undefined,
+    images: post.thumbnail ? [escapeXml(post.thumbnail)] : undefined,
   }));
 
   const projectUrls: MetadataRoute.Sitemap = Projects.map((project) => ({

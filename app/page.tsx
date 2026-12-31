@@ -12,7 +12,7 @@ import { Blog } from '@/components/landing/sections/Blog';
 import { Contact } from '@/components/landing/sections/Contact';
 import { Footer } from '@/components/ui/footer-section';
 import { getAllPosts } from '@/lib/blog';
-import { PERSON, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from '@/lib/site';
+import { PERSON, PERSON_ID, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from '@/lib/site';
 
 // Revalidate blog data hourly.
 export const revalidate = 3600;
@@ -28,7 +28,7 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'Person',
-      '@id': `${SITE_URL}/#person`,
+      '@id': PERSON_ID,
       name: PERSON.name,
       url: SITE_URL,
       image: PERSON.image,
@@ -44,7 +44,7 @@ const jsonLd = {
       name: SITE_NAME,
       description: SITE_DESCRIPTION,
       inLanguage: 'en',
-      publisher: { '@id': `${SITE_URL}/#person` },
+      publisher: { '@id': PERSON_ID },
     },
     {
       '@type': 'ProfilePage',
@@ -52,7 +52,7 @@ const jsonLd = {
       url: SITE_URL,
       name: SITE_TITLE,
       isPartOf: { '@id': `${SITE_URL}/#website` },
-      mainEntity: { '@id': `${SITE_URL}/#person` },
+      mainEntity: { '@id': PERSON_ID },
     },
   ],
 };

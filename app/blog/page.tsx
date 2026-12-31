@@ -3,7 +3,8 @@ import { BlogTopBar } from '@/components/blog/BlogTopBar';
 import { PostCard } from '@/components/blog/PostCard';
 import { GlowBackground } from '@/components/landing/primitives/GlowBackground';
 import { Footer } from '@/components/ui/footer-section';
-import { SITE_URL, getAllPosts } from '@/lib/blog';
+import { getAllPosts, postSlug } from '@/lib/blog';
+import { PERSON_REF, SITE_URL, breadcrumbJsonLd, pageTitle } from '@/lib/site';
 
 export const revalidate = 3600;
 
@@ -11,7 +12,7 @@ const description =
   'Articles by Milan Katira on full-stack engineering, Node.js, React, Next.js, databases and building developer tools.';
 
 export const metadata: Metadata = {
-  title: 'Blog',
+  title: pageTitle('Blog: Full-Stack Engineering Notes'),
   description,
   alternates: { canonical: `${SITE_URL}/blog` },
   openGraph: {
@@ -34,10 +35,37 @@ export const metadata: Metadata = {
 export default async function BlogListPage() {
   const posts = await getAllPosts();
 
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Blog',
+      '@id': `${SITE_URL}/blog#blog`,
+      url: `${SITE_URL}/blog`,
+      name: 'Milan Katira’s blog',
+      description,
+      inLanguage: 'en',
+      author: PERSON_REF,
+      blogPost: posts.map((post) => ({
+        '@type': 'BlogPosting',
+        headline: post.title,
+        url: `${SITE_URL}/blog/${postSlug(post)}`,
+        datePublished: post.createdAt,
+      })),
+    },
+    breadcrumbJsonLd([
+      { name: 'Home', url: SITE_URL },
+      { name: 'Blog', url: `${SITE_URL}/blog` },
+    ]),
+  ];
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      />
       <BlogTopBar back={{ href: '/', label: 'Home' }} />
-      <div className="relative">
+      <main className="relative">
         <GlowBackground />
         <div className="relative mx-auto max-w-6xl px-5 pb-24 pt-36 sm:px-8 md:pt-44">
           <header className="max-w-2xl">
@@ -61,7 +89,7 @@ export default async function BlogListPage() {
             <p className="mt-14 text-white/55">New writing is on the way.</p>
           )}
         </div>
-      </div>
+      </main>
       <Footer />
     </>
   );

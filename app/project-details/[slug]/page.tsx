@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from 'lucide-react';
 import { Projects, getProject } from '@/data/projects';
-import { SITE_URL } from '@/lib/site';
+import { PERSON_REF, SITE_NAME, SITE_URL, breadcrumbJsonLd, metaDescription, pageTitle } from '@/lib/site';
 import { landingFontVars } from '@/components/landing/fonts';
 import { LandingNav } from '@/components/landing/sections/LandingNav';
 import { Footer } from '@/components/ui/footer-section';
@@ -27,17 +27,15 @@ export async function generateMetadata({ params }: ProjectDetailsPageProps): Pro
   const project = getProject(slug);
   if (!project) return { title: 'Project not found' };
   const url = `${SITE_URL}/project-details/${project.slug}`;
-  const description =
-    project.description.length > 160 ? `${project.description.slice(0, 157).trimEnd()}…` : project.description;
-  const full = `${project.title}: ${project.goal.replace(/\.$/, '')}`;
-  const title = full.length <= 60 ? full : `${full.slice(0, 60).replace(/\s+\S*$/, '')}…`;
+  const description = metaDescription(project.description);
   return {
-    title,
+    title: pageTitle(`${project.title}: ${project.seoTagline}`),
     description,
     keywords: project.technologies,
     alternates: { canonical: url },
     openGraph: {
       type: 'website',
+      siteName: SITE_NAME,
       url,
       title: `${project.title} | Milan Katira`,
       description,
@@ -73,18 +71,27 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
   const allFeatures = [...project.features, ...project.moreFeatures];
   const screenshots = project.images.filter((src) => src !== project.cover);
 
-  const jsonLd = {
+  const pageUrl = `${SITE_URL}/project-details/${project.slug}`;
+  const app = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: project.title,
     description: project.description,
-    applicationCategory: 'WebApplication',
+    applicationCategory: project.appCategory,
     operatingSystem: 'Web',
     image: project.images.map((src) => new URL(src, SITE_URL).href),
-    url: `${SITE_URL}/project-details/${project.slug}`,
+    url: project.link,
+    mainEntityOfPage: pageUrl,
     sameAs: project.sourceCode,
-    author: { '@type': 'Person', name: 'Milan Katira', url: SITE_URL },
+    author: PERSON_REF,
   };
+  const jsonLd = [
+    app,
+    breadcrumbJsonLd([
+      { name: 'Home', url: SITE_URL },
+      { name: project.title, url: pageUrl },
+    ]),
+  ];
 
   return (
     <div className={`${landingFontVars} min-h-dvh bg-black-100 font-sans text-white antialiased`}>
