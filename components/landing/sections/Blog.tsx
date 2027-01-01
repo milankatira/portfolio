@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { toSlug } from '@/utils/slug';
+import { postSlug } from '@/lib/blog';
 import type { BlogPost } from '@/types/blog';
 import { Reveal } from '@/components/landing/primitives/Reveal';
 import { SectionHeading } from '@/components/landing/primitives/SectionHeading';
@@ -40,7 +40,7 @@ export function Blog({ posts }: BlogProps) {
           {latest.map((post, i) => (
             <Reveal key={post._id} delay={i * 0.08} blur={false} y={20} className="h-full">
               <Link
-                href={`/blog/${toSlug(post.title)}`}
+                href={`/blog/${postSlug(post)}`}
                 className="card-lit group flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.015] transition-[transform,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-white/15"
               >
                 {post.thumbnail && (
