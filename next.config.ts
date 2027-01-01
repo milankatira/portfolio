@@ -60,7 +60,11 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    return [{ source: "/landing", destination: "/", permanent: true }];
+    return [
+      { source: "/landing", destination: "/", permanent: true },
+      // The Lucia post was replaced: the library is deprecated.
+      { source: "/blog/next.js-authentication-using-lucia", destination: "/blog", permanent: true },
+    ];
   },
   typescript: {
     ignoreBuildErrors: true,
