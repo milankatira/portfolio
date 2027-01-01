@@ -24,6 +24,7 @@ func (t jsTime) MarshalJSON() ([]byte, error) {
 type Post struct {
 	ID        bson.ObjectID `bson:"_id" json:"_id"`
 	Title     string        `bson:"title" json:"title"`
+	Slug      string        `bson:"slug" json:"slug,omitempty"`
 	Excerpt   string        `bson:"excerpt" json:"excerpt"`
 	Content   string        `bson:"content" json:"content"`
 	Thumbnail string        `bson:"thumbnail" json:"thumbnail"`
@@ -37,6 +38,7 @@ type Post struct {
 type rawPost struct {
 	ID        bson.ObjectID `bson:"_id"`
 	Title     string        `bson:"title"`
+	Slug      string        `bson:"slug"`
 	Excerpt   string        `bson:"excerpt"`
 	Content   string        `bson:"content"`
 	Thumbnail string        `bson:"thumbnail"`
@@ -49,7 +51,7 @@ type rawPost struct {
 
 func (r rawPost) toPost() Post {
 	p := Post{
-		ID: r.ID, Title: r.Title, Excerpt: r.Excerpt, Content: r.Content,
+		ID: r.ID, Title: r.Title, Slug: r.Slug, Excerpt: r.Excerpt, Content: r.Content,
 		Thumbnail: r.Thumbnail, Tags: r.Tags, IsPublic: r.IsPublic, V: r.V,
 	}
 	if p.Tags == nil {
@@ -67,7 +69,7 @@ func (r rawPost) toPost() Post {
 }
 
 var listProjection = bson.D{
-	{Key: "title", Value: 1}, {Key: "thumbnail", Value: 1}, {Key: "_id", Value: 1},
+	{Key: "title", Value: 1}, {Key: "slug", Value: 1}, {Key: "thumbnail", Value: 1}, {Key: "_id", Value: 1},
 	{Key: "content", Value: 1}, {Key: "excerpt", Value: 1}, {Key: "tags", Value: 1},
 	{Key: "isPublic", Value: 1}, {Key: "createdAt", Value: 1}, {Key: "updatedAt", Value: 1},
 }

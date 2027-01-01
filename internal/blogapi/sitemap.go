@@ -21,6 +21,14 @@ type sitemapEntry struct {
 	priority   float64
 }
 
+// postSlug mirrors lib/blog.ts: the saved slug, or one built from the title.
+func postSlug(p Post) string {
+	if p.Slug != "" {
+		return p.Slug
+	}
+	return toSlug(p.Title)
+}
+
 // toSlug mirrors utils/slug.ts: lower-case, whitespace runs become "-".
 func toSlug(s string) string {
 	return strings.Join(strings.Fields(strings.ToLower(s)), "-")
@@ -40,7 +48,7 @@ func Sitemap(w http.ResponseWriter, r *http.Request) {
 		{"/blog", "weekly", 0.5},
 	}
 	for _, p := range posts {
-		entries = append(entries, sitemapEntry{"/blog/" + url.PathEscape(toSlug(p.Title)), "weekly", 0.8})
+		entries = append(entries, sitemapEntry{"/blog/" + url.PathEscape(postSlug(p)), "weekly", 0.8})
 	}
 	for _, slug := range projectSlugs {
 		entries = append(entries, sitemapEntry{"/project-details/" + slug, "monthly", 0.7})
